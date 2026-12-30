@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>リハ総論 解説動画（全5本）</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{background:#FFFDF9;color:#2A2523;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;padding:28px 16px 48px}
+header{max-width:1120px;margin:0 auto 22px}h1{font-family:"YuKyokasho Yoko","游教科書体 横用","Hiragino Maru Gothic ProN",sans-serif;font-size:clamp(28px,5vw,44px);color:#C2410C}header p{font-size:17px;line-height:1.7;color:#6B625C;margin-top:4px}
+main{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+.c{display:block;background:#fff;border:3px solid #f0d9c6;border-radius:20px;overflow:hidden;color:inherit;text-decoration:none;transition:.2s}.c:hover,.c:focus-visible{border-color:#E8710A;transform:translateY(-3px);box-shadow:0 8px 24px rgba(194,65,12,.18)}
+.c svg{display:block;width:100%;background:#FFF2E6;padding:10px}.b{padding:14px 18px 18px}.b em{font-style:normal;background:#C2410C;color:#fff;font-weight:800;border-radius:8px;padding:2px 10px;font-size:15px}.b span{float:right;color:#6B625C;font-weight:700;font-size:15px}
+h2{font-size:23px;margin-top:9px}.b p{color:#6B625C;font-weight:700;font-size:15px}ul{list-style:none;margin-top:9px}li{font-size:16px;line-height:1.7}li::before{content:"●";color:#E8710A;font-size:10px;margin-right:8px;vertical-align:2px}
+</style>
+</head>
+<body>
+<header><h1>リハ総論 解説動画</h1><p>リハビリの国試対策。1本ずつ見ても、順番に見ても大丈夫です（全5本・約35分）。</p></header>
+<main><a class="c" href="1.html"><svg viewBox="0 0 1280 500" data-v="1"></svg><div class="b"><em>第1本</em><span>8分42秒</span><h2>リハビリの総論</h2><p>ICF・時期・制度</p><ul><li>ICFの3つのグループ</li><li>急性期・回復期・生活期</li><li>理念・分野・制度</li></ul></div></a><a class="c" href="2.html"><svg viewBox="0 0 1280 500" data-v="2"></svg><div class="b"><em>第2本</em><span>6分53秒</span><h2>リハビリの職種</h2><p>だれが、何をするか</p><ul><li>5つの役割で分ける</li><li>PT・OT・STのちがい</li><li>MSWとケアマネ</li></ul></div></a><a class="c" href="3.html"><svg viewBox="0 0 1280 500" data-v="3"></svg><div class="b"><em>第3本</em><span>7分25秒</span><h2>ADLと嚥下の評価</h2><p>バーセル・FIM・水飲みテスト</p><ul><li>ADLとIADL</li><li>バーセルとFIM</li><li>嚥下の検査</li></ul></div></a><a class="c" href="4.html"><svg viewBox="0 0 1280 500" data-v="4"></svg><div class="b"><em>第4本</em><span>5分56秒</span><h2>リハビリの道具</h2><p>装具・自助具・車椅子・杖</p><ul><li>補装具・自助具・福祉用具</li><li>決める・作る・練習する</li><li>杖と車椅子</li></ul></div></a><a class="c" href="5.html"><svg viewBox="0 0 1280 500" data-v="5"></svg><div class="b"><em>第5本</em><span>6分26秒</span><h2>Aさんの物語</h2><p>脳梗塞から囲碁クラブに戻るまで</p><ul><li>脳梗塞の1日目から</li><li>目標は囲碁クラブ</li><li>○×の仕上げテスト</li></ul></div></a></main>
+<script src="kid.js"></script><script src="parts.js"></script>
+<script>const A={"1":t=>icfMap(t,{}),"2":t=>[['dr',150],['ns',345],['pt',540],['ot',735],['st',930],['msw',1125]].map(a=>pro(a[0],a[1],430,1.7,t,{nolab:1})).join(''),"3":t=>[1,2,3,4,5,6,7].map((k,i)=>re(100+i*158,470-k*58,132,k*58,k>5?'#8CC6A5':'#F4C08A','#fff',12)+txt(166+i*158,450-k*58,k+'点',46)).join(''),"4":t=>ic('brace',210,270,3.2,t)+ic('spoon',520,270,3,t)+wheel(850,440,2.3,t,{empty:1,spin:t*40})+ic('cane',1130,270,3.4,t),"5":t=>asan(420,485,1.75,t,{cane:1,afo:1,walk:1,eye:'smile'})+ic('goban',800,310,3,t)};const E=[...document.querySelectorAll("svg[data-v]")];const still=matchMedia("(prefers-reduced-motion:reduce)").matches;let last=0;
+function f(ts){if(ts-last>50||!last){last=ts;E.forEach(e=>e.innerHTML=A[e.dataset.v](ts/1000));}if(!still)requestAnimationFrame(f);}requestAnimationFrame(f);</script>
+</body>
+</html>

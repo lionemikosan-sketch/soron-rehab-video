@@ -1,0 +1,7 @@
+.env
+_tools/
+audio/lines/
+*.mp4
+.DS_Store
+台本.md
+script.json
