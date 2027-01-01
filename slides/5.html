@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aさんの物語｜リハ総論 スライド 5/5</title>
+<style>
+:root{
+  --or:#C2410C; --or2:#E8710A; --peach:#FFF2E6; --gray:#F3F3F3; --ink:#2A2523; --sub:#6B625C;
+  --navy:#1E3A5F; --navy-bg:#EEF2F7; --minus:#B91C1C; --minus-bg:#FEE2E2; --plus:#15803D; --plus-bg:#DCFCE7;
+  --ohno:#1D4ED8; --mori:#E8710A;
+  --cord:#F2B705; --motor:#E8710A; --deep:#2563EB; --pain:#DB2777;
+  --cC:#E8710A; --cT:#2563EB; --cL:#15803D; --cS:#7C3AED;
+  --head:"YuKyokasho Yoko","游教科書体 横用","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+  --body:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1f1b18;color:var(--ink);font-family:var(--body);overflow:hidden}
+#wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#viewport{position:relative;width:1280px;height:720px;transform-origin:top left}
+#stage{position:absolute;inset:0;background:#FFFDF9;overflow:hidden;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+svg text{font-family:var(--body)}
+
+/* header */
+#hdr{position:absolute;left:0;right:0;top:0;height:58px;display:flex;align-items:center;padding:0 28px;z-index:20;
+  background:linear-gradient(#fff,#fffdf9);border-bottom:3px solid var(--or2)}
+#crumb{font-family:var(--head);font-size:22px;color:var(--sub);display:flex;align-items:center;gap:12px}
+#crumb .no{background:var(--or);color:#fff;border-radius:8px;padding:2px 10px;font-size:18px}
+#crumb b{color:var(--or);font-weight:700}
+#dots{margin-left:auto;display:flex;gap:8px}
+#dots i{width:12px;height:12px;border-radius:50%;background:#e6ddd5;transition:.3s}
+#dots i.done{background:#f3b98c}
+#dots i.now{background:var(--or);transform:scale(1.3)}
+body.s1 #hdr{opacity:0}
+
+/* subtitles */
+#sub{position:absolute;left:24px;right:24px;bottom:16px;min-height:86px;z-index:30;display:flex;align-items:center;gap:16px;
+  background:rgba(255,255,255,.94);border-radius:18px;padding:10px 22px 10px 12px;box-shadow:0 4px 18px rgba(80,40,10,.18);
+  border:2px solid #f0e2d6;transition:opacity .3s}
+#sub.off{opacity:0}
+#sub .av{width:66px;height:66px;border-radius:50%;flex:none;background-size:cover;border:4px solid var(--ohno);transition:transform .2s}
+#sub.mori .av{border-color:var(--mori)}
+#sub.talk .av{animation:bob .5s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-3px) scale(1.04)}}
+#sub .nm{font-weight:800;font-size:17px;color:var(--ohno);flex:none;width:44px;text-align:center}
+#sub.mori .nm{color:var(--mori)}
+#sub .tx{font-size:25px;line-height:1.45;font-weight:600;letter-spacing:.02em}
+
+/* scenes */
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.scene.active{opacity:1;visibility:visible}
+.content{position:absolute;left:0;right:0;top:58px;bottom:110px}
+h2.st{position:absolute;left:40px;top:14px;font-family:var(--head);font-size:34px;color:var(--ink)}
+h2.st em{font-style:normal;color:var(--or)}
+.abs{position:absolute}
+
+/* reveal system */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.pop{transform:scale(.8)}
+.rv.lft{transform:translateX(-40px)}
+.rv.rgt{transform:translateX(40px)}
+.rv.show{opacity:1;transform:none}
+svg .rv{transform:none;transition:opacity .7s ease}
+.gone{opacity:0!important;visibility:hidden;transition:opacity .4s,visibility .4s}
+.d1{transition-delay:.15s}.d2{transition-delay:.3s}.d3{transition-delay:.45s}.d4{transition-delay:.6s}.d5{transition-delay:.75s}
+.hl{box-shadow:0 0 0 4px var(--or2),0 0 30px rgba(232,113,10,.55)!important;transform:scale(1.03)!important;z-index:5}
+svg .hl{filter:drop-shadow(0 0 6px rgba(232,113,10,.9))}
+.card{background:#fff;border:3px solid #f0d9c6;border-radius:16px;padding:12px 18px;transition:opacity .7s,transform .7s,box-shadow .3s}
+.card h4{font-family:var(--head);font-size:24px;color:var(--or);margin-bottom:4px}
+.card p{font-size:20px;line-height:1.5}
+.card.or{background:var(--or);border-color:var(--or);color:#fff}
+.card.or h4{color:#fff}
+.card.nv{background:var(--navy-bg);border-color:#b9c6d6}
+.card.nv h4{color:var(--navy)}
+.badge{display:inline-block;background:var(--or);color:#fff;border-radius:999px;padding:3px 14px;font-size:17px;font-weight:800;white-space:nowrap}
+.exam{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:2px 10px;font-size:15px;font-weight:800;letter-spacing:.05em}
+.stamp{position:absolute;border:4px solid var(--minus);color:var(--minus);border-radius:14px;padding:8px 16px;font-size:22px;font-weight:800;background:#fff;transform:rotate(-3deg)}
+.stamp small{display:block;font-size:15px;letter-spacing:.15em}
+.stamp.rv{transform:rotate(-3deg) scale(1.4)}
+.stamp.rv.show{transform:rotate(-3deg)}
+.mark{background:linear-gradient(transparent 60%,#ffd9b3 60%);font-weight:800}
+b.r{color:var(--minus)} b.g{color:var(--plus)} b.o{color:var(--or)} b.n{color:var(--navy)}
+
+:root{--sp:#C2410C;--at:#7C3AED;--ax:#2563EB;--ng:#B91C1C;--ok:#15803D;--when:#C2410C;--where:#DB2777;--kind:#7C3AED;--keep:#15803D;--what:#2563EB}
+svg.cv{position:absolute;left:0;top:0;width:1280px;height:552px;overflow:visible}
+.no-tr *{transition:none!important}
+.xo{display:block;background:#fff;border:3px solid;border-radius:14px;padding:9px 18px;font-size:24px;font-weight:700;line-height:1.35}
+.xo::before{font-size:34px;font-weight:900;line-height:1;margin-right:12px;vertical-align:-3px}
+.xo.x{border-color:var(--ng);background:var(--minus-bg)} .xo.x::before{content:"✕";color:var(--ng)}
+.xo.o{border-color:var(--ok);background:var(--plus-bg)} .xo.o::before{content:"○";color:var(--ok)}
+.xo s{text-decoration-color:var(--ng);text-decoration-thickness:3px}
+.tag{display:inline-block;color:#fff;border-radius:9px;padding:1px 12px;font-weight:800;font-size:19px}
+/* s11 quiz */
+.quiz .qa{position:absolute;left:40px;top:16px;width:860px;height:470px}
+.quiz .qc{position:absolute;inset:0;background:#fff;border:4px solid var(--or2);border-radius:22px;padding:20px 28px}
+.quiz .qn{display:inline-block;background:var(--or);color:#fff;font-family:Avenir Next,Helvetica,sans-serif;font-weight:800;font-size:28px;border-radius:12px;padding:2px 16px}
+.quiz .src{margin-left:12px}
+.quiz .qt{font-family:var(--head);font-size:30px;line-height:1.45;margin-top:12px}
+.quiz .chs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.quiz .ch{font-size:22px;font-weight:700;border:3px solid #e3d6cb;border-radius:12px;padding:10px 16px;background:#fffaf5;transition:.5s}
+.quiz .ch i{font-style:normal;color:var(--sub);margin-right:8px}
+.quiz .ch.correct{background:var(--plus);border-color:var(--plus);color:#fff;transform:scale(1.05)}
+.quiz .ch.correct i{color:#fff}
+.quiz .ex{margin-top:18px;font-size:21px;color:var(--plus);font-weight:800;background:var(--plus-bg);border-radius:12px;padding:8px 16px;display:inline-block}
+.quiz .score{position:absolute;left:930px;top:16px;width:310px;display:flex;flex-direction:column;gap:14px}
+.quiz .sl{display:flex;align-items:center;gap:14px;background:#fff;border:3px solid #e6dcd3;border-radius:16px;padding:14px 18px;font-size:24px;font-weight:800;color:var(--sub);transition:.5s}
+.quiz .sl i{font-style:normal;width:44px;height:44px;border-radius:50%;border:3px dashed #d6c9bd;text-align:center;line-height:38px;font-size:26px}
+.quiz .sl.ok{border-color:var(--plus);color:var(--plus)}
+.quiz .sl.ok i{background:var(--plus);border:3px solid var(--plus);color:#fff}
+.quiz .sl.ok i::after{content:"✓"}
+.quiz .done{text-align:center;font-family:var(--head);font-size:34px;color:#fff;background:var(--plus);border-radius:16px;padding:8px}
+#think{position:absolute;left:40px;top:566px;width:860px;z-index:25;display:flex;align-items:center;gap:14px;opacity:0;transition:opacity .3s}
+#think.on{opacity:1}
+#think span{font-weight:800;color:var(--or);font-size:22px;white-space:nowrap}
+#think .bar{flex:1;height:14px;background:#f2e5da;border-radius:7px;overflow:hidden}
+#think .bar i{display:block;height:100%;background:var(--or2);border-radius:7px}
+
+/* s12 */
+.summ h2.st{top:12px}
+.summ .grid{position:absolute;left:40px;right:40px;top:76px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.summ .pt{background:#fff;border:3px solid #f0d9c6;border-radius:18px;padding:16px 18px;position:relative;min-height:300px;transition:opacity .7s,transform .7s,box-shadow .3s}
+.summ .pt .n{width:54px;height:54px;border-radius:50%;background:var(--or);color:#fff;font-size:30px;font-weight:800;text-align:center;line-height:54px;font-family:Avenir Next,Helvetica,sans-serif}
+.summ .pt h4{font-family:var(--head);font-size:26px;color:var(--or);margin:10px 0 8px}
+.summ .pt p{font-size:20px;line-height:1.6}
+.summ .pt svg{position:absolute;right:14px;top:14px}
+.summ .end{position:absolute;left:180px;right:180px;top:406px;text-align:center;font-family:var(--head);font-size:28px;background:var(--or);color:#fff;border-radius:16px;padding:10px}
+
+/* オープニング */
+.bgc{position:absolute;right:0;top:0;width:760px;height:720px;background:radial-gradient(circle at 60% 45%,#FFE7CF,transparent 68%)}
+.ttl{position:absolute;left:70px;top:70px}.ttl .kicker{font-size:22px;font-weight:800;color:var(--or2);letter-spacing:.06em}
+.ttl h1{font-family:var(--head);font-size:72px;line-height:1.2;color:var(--or);margin-top:6px;white-space:nowrap}.ttl .su{font-size:27px;font-weight:700;color:var(--sub);margin-top:6px}
+.goals{position:absolute;left:70px;top:290px;width:500px;display:flex;flex-direction:column;gap:12px}
+.goal{display:flex;align-items:center;gap:16px;background:#fff;border:3px solid #f0d9c6;border-radius:16px;padding:10px 18px;font-size:27px;font-weight:800}
+.goal span{width:44px;height:44px;border-radius:50%;background:var(--or);color:#fff;text-align:center;line-height:44px;font-size:24px;flex:none}.goal small{display:block;font-size:18px;color:var(--sub);font-weight:700}
+.quiz .qt{font-size:29px}.quiz .chs{margin-top:16px}.quiz .ch{font-size:23px}.quiz .one{grid-template-columns:1fr;gap:9px}.quiz .one .ch{padding:8px 16px}.quiz .one .ch.correct{transform:scale(1.02)}.quiz .qc{padding:18px 26px}
+.quiz .ox .ch{font-size:62px;text-align:center;padding:18px;font-weight:900}.quiz .ox .ch i{display:none}.quiz .score{gap:9px}.quiz .sl{padding:9px 16px}.quiz .done{font-size:28px}
+.summ .grid{top:62px;gap:16px}.summ .pt{min-height:216px;padding:10px 16px}.summ .pt h4{font-size:25px;margin:6px 0 4px}.summ .pt .n{width:44px;height:44px;line-height:44px;font-size:25px}.summ .pt p{line-height:1.5}.summ .end{top:496px;left:160px;right:160px;padding:6px;font-size:26px}
+.summ .five{grid-template-columns:repeat(5,1fr);gap:12px;left:24px;right:24px}.summ .five .pt h4{font-size:24px}.summ .five .pt{padding:10px 14px}
+/* 部品 */
+.pn{position:absolute;background:#fff;border:4px solid var(--c,#f0d9c6);border-radius:18px;padding:12px 18px;transition:opacity .7s,transform .7s,box-shadow .3s}
+.pn>em,.lb{display:inline-block;font-style:normal;background:var(--c,var(--or));color:#fff;font-weight:800;border-radius:10px;padding:2px 14px;font-size:22px}
+.pn h4{font-family:var(--head);font-size:27px;color:var(--c,var(--or));margin:6px 0 2px;line-height:1.3}.pn p{font-size:21px;line-height:1.5;font-weight:600}.pn ul{list-style:none;margin-top:6px}.pn li{font-size:23px;font-weight:700;line-height:1.3;padding:7px 12px;border-radius:10px;background:#FBF6F1;margin-top:7px}
+.pn li.on{background:#FFE0B8;box-shadow:0 0 0 3px var(--or2)}
+.ban{position:absolute;text-align:center;font-family:var(--head);font-size:30px;background:var(--or);color:#fff;border-radius:16px;padding:9px 20px}.ban b{color:#FFE08A}
+.pt_{position:absolute;background:var(--navy-bg);border:3px solid #9fb2c8;border-radius:14px;padding:8px 18px;font-size:23px;font-weight:700;line-height:1.4}.pt_ .exam{margin-right:10px}
+.tb{position:absolute;border-collapse:separate;border-spacing:8px;font-size:24px;font-weight:700;text-align:center}.tb th{background:var(--navy);color:#fff;border-radius:12px;padding:7px 10px;font-size:23px}.tb td{background:#fff;border:3px solid #eadfd4;border-radius:12px;padding:6px 10px;line-height:1.3}
+.tb td.k0{background:var(--navy-bg);color:var(--navy);border-color:#c5d1de}.tb tr.hl{box-shadow:none!important;transform:none!important}.tb tr.hl td{border-color:var(--or2);background:#FFF1E0}
+.tb s{color:var(--minus);text-decoration-thickness:3px}.tb td b.ans{color:var(--plus);font-size:28px}
+#next{position:absolute;inset:0;z-index:60;display:none;align-items:center;justify-content:center;gap:24px;background:rgba(31,27,24,.6)}#next.on{display:flex}
+#next a,#next button{background:#fff;color:var(--or);font:800 26px var(--body);border:none;border-radius:999px;padding:18px 36px;text-decoration:none;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35)}#next a.main{background:var(--or);color:#fff}
+#ctrl a{color:#fff;background:#3a332e;border-radius:8px;padding:7px 12px;font-size:15px;text-decoration:none;white-space:nowrap}
+/* controls */
+#ctrl{width:1280px;max-width:100vw;flex-wrap:wrap;justify-content:center;padding:0 6px;margin-top:10px;display:flex;align-items:center;gap:10px;color:#eee;font-size:14px;transform-origin:top left}
+#ctrl button,#ctrl select{background:#3a332e;color:#fff;border:none;border-radius:8px;padding:7px 12px;font-size:15px;cursor:pointer;font-family:inherit}
+#ctrl button:hover{background:#544a43}
+#seek{flex:1;min-width:140px;position:relative;height:16px;background:#3a332e;border-radius:8px;cursor:pointer}
+#seek .fill{position:absolute;left:0;top:0;bottom:0;background:var(--or2);border-radius:8px}
+#seek .tick{position:absolute;top:-3px;bottom:-3px;width:2px;background:#1f1b18}
+#time{font-variant-numeric:tabular-nums;min-width:120px;text-align:right}
+body.rec #ctrl{display:none}
+#start{position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(31,27,24,.45);cursor:pointer}
+#start div{background:var(--or);color:#fff;font-size:30px;font-weight:800;border-radius:999px;padding:18px 46px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#start.hide{display:none}
+@media (max-height:500px){#ctrl{gap:6px;margin-top:6px;flex-wrap:nowrap}#ctrl button,#ctrl select{padding:4px 8px;font-size:13px}#time{min-width:88px;font-size:12px}#seek{min-width:60px}}
+@media (max-height:500px){#ctrl a{padding:4px 8px;font-size:13px}}
+/* スライド版だけの見た目（app.css のあとに読む） */
+body.deck{background:#000}
+body.deck #stage{border-radius:0;box-shadow:none}
+body.deck #viewport{cursor:default}
+html:not(.mv) body.deck,html:not(.mv) body.deck *{cursor:none}
+#think .bar{display:none}
+#pips{position:absolute;left:0;right:0;bottom:4px;z-index:31;display:flex;gap:6px;justify-content:center}
+#pips i{width:22px;height:5px;border-radius:3px;background:#e6ddd5;transition:background .3s}#pips i.on{background:var(--or2)}
+/* 字幕なしのときは、空いた下の帯のぶん絵を中央へ */
+#scenes{position:absolute;inset:0;transition:transform .4s}
+body.nocc:not(.s1) #scenes{transform:translateY(44px)}body.nocc:not(.s1) #think{transform:translateY(44px)}
+body.black #stage{visibility:hidden}
+#bar{position:fixed;right:14px;bottom:14px;z-index:90;display:flex;gap:6px;align-items:center;background:rgba(31,27,24,.88);border-radius:12px;padding:7px 9px;opacity:0;pointer-events:none;transition:opacity .25s;color:#fff;font-size:15px}
+.mv #bar{opacity:1;pointer-events:auto}
+#bar button,#bar a{background:#4a413b;color:#fff;border:none;border-radius:8px;padding:8px 13px;font:700 15px var(--body);cursor:pointer;text-decoration:none}#bar button:hover,#bar a:hover{background:#6a5d54}
+#pos{min-width:58px;text-align:center;font-variant-numeric:tabular-nums}
+#list{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(31,27,24,.78)}#list.on{display:flex}
+#list div{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(980px,94vw);max-height:92vh;overflow:auto;padding:4px}
+#list button{text-align:left;background:#fff;color:var(--ink);border:3px solid #f0d9c6;border-radius:12px;padding:11px 16px;font:700 20px var(--body);cursor:pointer}
+#list button:hover,#list button.now{border-color:var(--or2);background:#FFF1E0}#list b{display:inline-block;min-width:34px;color:var(--or)}
+#start{flex-direction:column;gap:20px;text-align:center}
+#start p{background:rgba(255,255,255,.95);color:var(--ink);border-radius:16px;padding:14px 26px;font-size:21px;font-weight:700;line-height:1.8}
+#start kbd{font:800 18px var(--body);background:var(--navy);color:#fff;border-radius:7px;padding:2px 10px;margin:0 3px}
+:root{--avM:url(data:image/jpeg;base64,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);--avO:url(data:image/jpeg;base64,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)}</style></head>
+<body class="deck s1">
+<div id="wrap"><div id="viewport"><div id="stage">
+  <div id="hdr"><div id="crumb"><span class="no">1</span><span>Aさんの物語</span><span>›</span><b id="ctitle"></b></div><div id="dots"></div></div>
+  <div id="scenes"></div>
+  <div id="think"><span>考えてみよう</span><div class="bar"><i></i></div></div>
+  <div id="sub"><div class="av"></div><div class="nm"></div><div class="tx"></div></div><div id="pips"></div>
+  <div id="start"><div>▶ Enterで始める</div><p><kbd>Enter</kbd>進む　<kbd>←</kbd>戻る　<kbd>C</kbd>字幕を消す・出す<br><kbd>L</kbd>スライド一覧　<kbd>B</kbd>画面を黒く　<kbd>F</kbd>全画面</p></div>
+  <div id="next"><button id="again">↻ 最初から</button><a href="index.html">一覧へ</a></div>
+</div></div></div>
+<div id="list"><div></div></div>
+<div id="bar"><button id="bPrev" title="戻る (←)">◀</button><span id="pos"></span><button id="bNext" title="進む (Enter)">▶</button><button id="bCC" title="字幕 (C)">字幕</button><button id="bList" title="スライド一覧 (L)">一覧</button><button id="bFS" title="全画面 (F)">全画面</button><a href="index.html">☰</a></div>
+<script>window.SCRIPT=[{"id": "s1", "title": "オープニング", "lines": [{"sp": "岩井", "text": "こんにちは。岩井です。最後は、1人の患者さんの物語で、これまでの内容をつなげます。", "cue": "title"}, {"sp": "森", "text": "ICFも、職種も、評価も、道具も、全部出てくるんですね。", "cue": "ask"}, {"sp": "岩井", "text": "場面が変わるたびに、3つの問いを考えてください。いつ？ だれが？ 何が変わった？", "cue": "box"}]}, {"id": "s2", "title": "Aさんの紹介", "lines": [{"sp": "岩井", "text": "Aさんは、72歳の男性。元会社員で、妻と2人で暮らしています。", "cue": "who"}, {"sp": "岩井", "text": "楽しみは、週に1回の囲碁クラブ。仲間と打つ時間が、生きがいです。", "cue": "go"}, {"sp": "岩井", "text": "ところが、ある朝。右の手足が動かず、言葉も出にくくなりました。", "cue": "ill"}]}, {"id": "s3", "title": "1日目　医師", "lines": [{"sp": "岩井", "text": "妻が救急車を呼び、病院へ。診断は、脳梗塞でした。", "cue": "amb"}, {"sp": "岩井", "text": "右片麻痺と、軽い失語症。1人では、起き上がれません。", "cue": "sym"}, {"sp": "岩井", "text": "医師は、治療を始めると同時に、リハビリを処方します。明日から、もう始まるんです。", "cue": "dr"}]}, {"id": "s4", "title": "2日目・3日目　早く起こす、安全に食べる", "lines": [{"sp": "岩井", "text": "2日目。看護師が血圧を確かめ、PTが体を起こします。支えがあれば、5分座れました。", "cue": "d2"}, {"sp": "森", "text": "もう起こすんですね。安静にしていなくて、いいんですか？", "cue": "m"}, {"sp": "岩井", "text": "寝たままだと、筋力も関節の動きも、どんどん落ちてしまいます。だから、早く起こす。これが、早期離床です。", "cue": "why"}, {"sp": "岩井", "text": "3日目。お茶でむせたので、STが検査をします。30秒で、つばを飲めたのは2回。", "cue": "d3"}, {"sp": "岩井", "text": "3回未満なので、異常です。お茶にとろみをつけて、安全に飲める形にしました。", "cue": "toro"}]}, {"id": "s5", "title": "2週目　MSW", "lines": [{"sp": "岩井", "text": "2週目。体は落ち着いてきました。でも、妻は不安でいっぱいです。", "cue": "wife"}, {"sp": "岩井", "text": "「入院費は、どうしよう。このあとは、どこへ行けばいいの？」", "cue": "worry"}, {"sp": "岩井", "text": "ここで、MSW。使える制度を調べ、回復期の病院を探します。", "cue": "msw"}, {"sp": "森", "text": "「病院の中でつなぐ人」ですね。", "cue": "m"}]}, {"id": "s6", "title": "4週目　目標を1つにする", "lines": [{"sp": "岩井", "text": "4週目。回復期リハビリ病棟に移りました。チーム全員で、カンファレンスを開きます。", "cue": "conf"}, {"sp": "岩井", "text": "Aさんの希望は、「また、みんなと碁を打ちたい」。", "cue": "hope"}, {"sp": "岩井", "text": "活動の目標は、杖で外を歩くこと、左手で碁石を持つこと。参加の目標は、囲碁クラブに通うことです。", "cue": "goal"}, {"sp": "岩井", "text": "このときのFIMは、64点。着替えに、手伝いが必要です。", "cue": "fim"}]}, {"id": "s7", "title": "6週目　装具で歩く", "lines": [{"sp": "岩井", "text": "6週目。歩くと、右のつま先が引っかかります。", "cue": "trip"}, {"sp": "岩井", "text": "医師が装具を処方し、義肢装具士が型をとって、短下肢装具を作りました。", "cue": "po"}, {"sp": "岩井", "text": "PTと一緒に、かかとからつく練習。装具と杖で、平らな所を歩けるようになりました。", "cue": "walk"}]}, {"id": "s8", "title": "8週目・10週目　「できる」を「している」に", "lines": [{"sp": "岩井", "text": "8週目。OTと、利き手交換の練習です。左手で食べ、片手で着替えます。", "cue": "ot"}, {"sp": "岩井", "text": "左手で碁石をつまむのも、よい練習になります。", "cue": "go"}, {"sp": "岩井", "text": "10週目。看護師は、夜のトイレも、見守りながら、杖で歩いてもらいます。", "cue": "ns"}, {"sp": "岩井", "text": "「できるADL」が、「しているADL」に変わりました。", "cue": "adl"}, {"sp": "岩井", "text": "STとは、囲碁仲間の名前を言う練習。言葉も、少しずつ戻ってきました。", "cue": "st"}]}, {"id": "s9", "title": "退院前　MSWからケアマネジャーへ", "lines": [{"sp": "岩井", "text": "退院が近づきました。MSWのすすめで、介護保険を申請。要介護2と認定されました。", "cue": "ins"}, {"sp": "岩井", "text": "ケアマネジャーが、ケアプランを作ります。週2回のデイケアと、手すりの工事です。", "cue": "cm"}, {"sp": "岩井", "text": "FIMは、64点から、108点へ。いよいよ、家に帰ります。", "cue": "fim"}]}, {"id": "s10", "title": "生活期　囲碁クラブへ", "lines": [{"sp": "岩井", "text": "家に帰ることは、ゴールではありません。新しい生活の始まりです。", "cue": "start"}, {"sp": "岩井", "text": "デイケアでリハビリを続け、訪問介護が生活を支えます。あはき師は、医師の同意を得て、訪問施術を行います。", "cue": "sup"}, {"sp": "岩井", "text": "そして、ある日。Aさんは、杖をついて、囲碁クラブのドアを開けました。", "cue": "door"}, {"sp": "森", "text": "麻痺は残っているのに、戻れたんですね。", "cue": "m"}]}, {"id": "s11", "title": "ICFで見る、Aさんの変化", "lines": [{"sp": "岩井", "text": "どうして戻れたのか。ICFで見てみましょう。", "cue": "in"}, {"sp": "岩井", "text": "心身機能。右片麻痺は、残っています。", "cue": "b"}, {"sp": "岩井", "text": "でも、活動は変わりました。装具と杖で歩き、左手で食べる。", "cue": "a"}, {"sp": "岩井", "text": "環境因子は、手すり、装具、妻、デイケア。まわりの支えが、増えました。", "cue": "e"}, {"sp": "岩井", "text": "だから、囲碁クラブに通うという、参加ができた。体だけを見ていたら、気づけない変化です。", "cue": "p"}]}, {"id": "s12", "title": "仕上げテスト　○か×か", "lines": [{"sp": "岩井", "text": "最後に、仕上げテスト。マルかバツかで答えてください。1問目。義肢装具士は、装具を処方する。", "cue": "q1"}, {"sp": "岩井", "text": "バツ。処方するのは、医師です。", "cue": "a1"}, {"sp": "岩井", "text": "2問目。脳卒中の急性期は、安静臥床を基本にする。", "cue": "q2"}, {"sp": "岩井", "text": "バツ。血圧などを見ながら、早く座る練習を始めます。", "cue": "a2"}, {"sp": "岩井", "text": "3問目。FIMの更衣は、セルフケアに入る。", "cue": "q3"}, {"sp": "岩井", "text": "正解は、マル。上半身と下半身で、2項目ありましたね。", "cue": "a3"}, {"sp": "岩井", "text": "4問目。就労移行支援は、介護保険のサービスである。", "cue": "q4"}, {"sp": "岩井", "text": "バツ。「就労」がついたら、障害福祉のサービスです。", "cue": "a4"}, {"sp": "岩井", "text": "5問目。退院後の施設利用の調整は、MSWの仕事である。", "cue": "q5"}, {"sp": "岩井", "text": "マル。病院の中から、調整するのがMSWです。", "cue": "a5"}, {"sp": "森", "text": "5問とも、理由まで言えました！", "cue": "done"}]}, {"id": "s13", "title": "全5本のまとめ", "lines": [{"sp": "岩井", "text": "全部のまとめです。ICFは、体、活動、参加、まわりで見る。", "cue": "p1"}, {"sp": "岩井", "text": "時期は、早く起こす、ADL訓練、社会参加。", "cue": "p2"}, {"sp": "岩井", "text": "職種は、5つの動詞。", "cue": "p3"}, {"sp": "岩井", "text": "評価は、バーセル100点、FIM126点、嚥下は水飲みテスト。", "cue": "p4"}, {"sp": "岩井", "text": "道具は、決める、作る、練習する。", "cue": "p5"}, {"sp": "岩井", "text": "白い紙に、この5つの箱を書いてみてください。手が止まったところが、次に見直す場所です。応援しています！", "cue": "end"}]}];
+window.TIMING={"s1": {"dur": 19.74, "lines": [{"t": 0.5, "end": 6.76}, {"t": 7.31, "end": 11.15}, {"t": 11.7, "end": 18.54}], "audio": "audio/5/s1.m4a"}, "s2": {"dur": 19.81, "lines": [{"t": 0.5, "end": 5.76}, {"t": 6.21, "end": 12.44}, {"t": 12.89, "end": 18.61}], "audio": "audio/5/s2.m4a"}, "s3": {"dur": 19.82, "lines": [{"t": 0.5, "end": 6.39}, {"t": 6.84, "end": 12.02}, {"t": 12.47, "end": 18.62}], "audio": "audio/5/s3.m4a"}, "s4": {"dur": 38.35, "lines": [{"t": 0.5, "end": 8.06}, {"t": 8.61, "end": 12.62}, {"t": 13.17, "end": 22.54}, {"t": 22.99, "end": 30.21}, {"t": 30.66, "end": 37.15}], "audio": "audio/5/s4.m4a"}, "s5": {"dur": 21.37, "lines": [{"t": 0.5, "end": 5.84}, {"t": 6.29, "end": 10.88}, {"t": 11.33, "end": 17.39}, {"t": 17.94, "end": 20.17}], "audio": "audio/5/s5.m4a"}, "s6": {"dur": 28.61, "lines": [{"t": 0.5, "end": 7.37}, {"t": 7.82, "end": 12.64}, {"t": 13.09, "end": 22.39}, {"t": 22.84, "end": 27.41}], "audio": "audio/5/s6.m4a"}, "s7": {"dur": 18.83, "lines": [{"t": 0.5, "end": 4.69}, {"t": 5.14, "end": 10.26}, {"t": 10.71, "end": 17.63}], "audio": "audio/5/s7.m4a"}, "s8": {"dur": 29.73, "lines": [{"t": 0.5, "end": 7.8}, {"t": 8.25, "end": 11.99}, {"t": 12.44, "end": 18.47}, {"t": 18.92, "end": 22.55}, {"t": 23.0, "end": 28.53}], "audio": "audio/5/s8.m4a"}, "s9": {"dur": 20.91, "lines": [{"t": 0.5, "end": 7.67}, {"t": 8.12, "end": 13.76}, {"t": 14.21, "end": 19.71}], "audio": "audio/5/s9.m4a"}, "s10": {"dur": 27.39, "lines": [{"t": 0.5, "end": 5.5}, {"t": 5.95, "end": 15.87}, {"t": 16.32, "end": 22.67}, {"t": 23.22, "end": 26.19}], "audio": "audio/5/s10.m4a"}, "s11": {"dur": 29.75, "lines": [{"t": 0.5, "end": 3.69}, {"t": 4.14, "end": 7.81}, {"t": 8.26, "end": 12.85}, {"t": 13.3, "end": 20.75}, {"t": 21.2, "end": 28.55}], "audio": "audio/5/s11.m4a"}, "s12": {"dur": 78.08, "lines": [{"t": 0.5, "end": 10.34, "pause": [10.54, 14.54]}, {"t": 14.99, "end": 17.63}, {"t": 18.08, "end": 23.18, "pause": [23.38, 27.38]}, {"t": 27.83, "end": 32.25}, {"t": 32.7, "end": 36.43, "pause": [36.63, 40.63]}, {"t": 41.08, "end": 46.52}, {"t": 46.97, "end": 50.77, "pause": [50.97, 54.97]}, {"t": 55.42, "end": 59.22}, {"t": 59.67, "end": 64.95, "pause": [65.15, 69.15]}, {"t": 69.6, "end": 74.33}, {"t": 74.88, "end": 76.88}], "audio": "audio/5/s12.m4a"}, "s13": {"dur": 33.66, "lines": [{"t": 0.5, "end": 6.74}, {"t": 7.19, "end": 11.09}, {"t": 11.54, "end": 13.37}, {"t": 13.82, "end": 18.95}, {"t": 19.4, "end": 23.14}, {"t": 23.59, "end": 32.46}], "audio": "audio/5/s13.m4a"}};
+</script>
+<script>/* 子ども・大人の人物図（正面）と赤ちゃん・脳の図。姿勢はすべて数値で渡し、歩き方は時刻 t から計算する */
+(()=>{
+const R=Math.PI/180,n=x=>(+x).toFixed(1),pi2=Math.PI*2,S=Math.sin,C=Math.cos,mx=Math.max;
+const SKIN="#F9D3B4",LINE="#8A5A3C";
+/* 人物：o={x,y,s, hx,hy(骨盤のずれ), lean, head, L:{fx,fy,kx,tip,rot}, Rt:{…}, aL:[肩,肘], aR, shirt,pants,hair,shoe, eye, mouth, hd(頭の大きさ), lg(脚の長さ), hl:{lL,lR,aL,aR,tr}, mark, front} 左右は画面の左右 */
+function kid(o){
+ const lg=o.lg||1,hd=o.hd||1,H=92*lg,hy=H+(o.hy||0),hx=o.hx||0,sk=o.skin||SKIN,HL=o.hl||{},hc=o.hlc||"#E5484D",w=o.w||1;
+ const limb=(p,c,wd,h)=>(h?`<path d="${p}" stroke="${hc}" stroke-width="${wd+9}" opacity=".35"/>`:"")+`<path d="${p}" stroke="${h?hc:c}" stroke-width="${wd}"/>`;
+ const leg=(sd,q,h)=>{q=q||{};const fx=q.fx==null?sd*15:q.fx,fy=q.fy||0,tip=q.tip||0,ax=fx,ay=fy+11+tip*13,X=hx+sd*13,Y=hy,kx=(X+ax)/2+(q.kx||0),ky=(Y+ay)/2+(q.ky||0);
+  const pt=`M${n(X)},${n(-Y)} L${n(kx)},${n(-ky)}`,sh=`M${n(kx)},${n(-ky)} L${n(ax)},${n(-ay)}`,mu=o.mark==="muscle";
+  const sc=o.shoe||"#6B625C",rt=q.rot||0;
+  const ft=tip>.3?`<path d="M-8,-9 Q-11,8 -8,18 Q0,25 8,18 Q11,8 8,-9Z" fill="${sc}"/>`:`<path d="M-9,-8 Q-13,4 -12,9 Q0,14 12,9 Q13,4 9,-8Z" fill="${sc}"/>`;
+  return `<g stroke-linecap="round" stroke-linejoin="round" fill="none">${limb(sh,sk,15,h)}<g transform="translate(${n(ax)},${n(-ay)}) rotate(${n(rt)})" stroke="none">${ft}</g>${limb(pt,sk,18,h)}<path d="M${n(X)},${n(-Y)} L${n(X+(kx-X)*(o.pl||.6))},${n(-(Y+(ky-Y)*(o.pl||.6)))}" stroke="${h?hc:o.pants||"#4B6A9B"}" stroke-width="23"/>
+  ${mu?`<path d="${pt}" stroke="#D22" stroke-width="9" opacity=".75"/><path d="${sh}" stroke="#D22" stroke-width="7" opacity=".75"/>`:""}${q.afo?`<path d="M${n(ax-9)},${n(-ay+6)} L${n(ax-9+(kx-ax)*.75)},${n(-(ay+(ky-ay)*.75))} M${n(ax+9)},${n(-ay+6)} L${n(ax+9+(kx-ax)*.75)},${n(-(ay+(ky-ay)*.75))}" stroke="#2563EB" stroke-width="5"/><path d="M${n(ax+(kx-ax)*.65-10)},${n(-(ay+(ky-ay)*.65))} h20 M${n(ax-11)},${n(-ay+4)} h22" stroke="#2563EB" stroke-width="7"/>`:""}</g>`;};
+ const arm=(sd,a,h)=>{a=a||[12,8];const t=a[0]*R,e=(a[0]+a[1])*R,x=sd*25,y=-62,ex=x+sd*34*S(t),ey=y+34*C(t),wx=ex+sd*32*S(e),wy=ey+32*C(e),mu=o.mark==="muscle";
+  return `<g stroke-linecap="round" stroke-linejoin="round" fill="none">${limb(`M${n(x)},${y} L${n(ex)},${n(ey)} L${n(wx)},${n(wy)}`,sk,13,h)}<path d="M${n(x)},${y} L${n(x+(ex-x)*.6)},${n(y+(ey-y)*.6)}" stroke="${h?hc:o.shirt||"#F4A259"}" stroke-width="18"/>${mu?`<path d="M${n(x)},${y} L${n(ex)},${n(ey)} L${n(wx)},${n(wy)}" stroke="#D22" stroke-width="6" opacity=".7"/>`:""}<circle cx="${n(wx)}" cy="${n(wy)}" r="${a[2]?7.5:8.5}" fill="${sk}" stroke="none"/>${a[2]?`<path d="M${n(wx-5)},${n(wy)} h10" stroke="${LINE}" stroke-width="1.8"/>`:""}</g>`;};
+ const eye=o.eye||"open",E=eye==="open"?`<circle cx="-12" cy="2" r="3.6"/><circle cx="12" cy="2" r="3.6"/>`:eye==="zz"?`<path d="M-17,2 q5,5 10,0 M7,2 q5,5 10,0" fill="none" stroke="#3A2A20" stroke-width="2.6" stroke-linecap="round"/>`:`<path d="M-17,4 q5,-7 10,0 M7,4 q5,-7 10,0" fill="none" stroke="#3A2A20" stroke-width="2.8" stroke-linecap="round"/>`;
+ const Mo=o.mouth==="o"?`<ellipse cy="16" rx="4.5" ry="5" fill="#B4493A"/>`:o.mouth==="flat"?`<path d="M-5,16 h10" stroke="#B4493A" stroke-width="2.6" stroke-linecap="round"/>`:`<path d="M-7,13 q7,8 14,0" fill="none" stroke="#B4493A" stroke-width="2.6" stroke-linecap="round"/>`;
+ const hr=o.hair||"#4A3428",HR=o.girl?`<path d="M-35,6 C-42,-51 42,-51 35,6 C32,-10 22,-16 8,-17 C-8,-17 -26,-12 -28,2Z" fill="${hr}"/><circle cx="-37" cy="8" r="10" fill="${hr}"/><circle cx="37" cy="8" r="10" fill="${hr}"/>`:`<path d="M-34,2 C-41,-52 41,-52 34,2 C30,-8 26,-13 16,-15 C2,-12 -14,-12 -24,-17 C-29,-12 -31,-6 -34,2Z" fill="${hr}"/>`;
+ const seeB=o.mark==="brain"||o.brain;
+ const face=seeB?`<circle r="34" fill="${sk}"/><path d="M-30,-2 C-34,-36 34,-36 30,-2 C26,4 8,0 0,3 C-8,0 -26,4 -30,-2Z" fill="#F7B6B2" stroke="#D98A86" stroke-width="2"/><path d="M0,-27 V1 M-20,-14 q8,-6 12,2 M20,-14 q-8,-6 -12,2" fill="none" stroke="#D98A86" stroke-width="2"/>${o.mark==="brain"?`<circle cx="${o.bx==null?13:o.bx}" cy="-13" r="${o.br||8}" fill="#D22"/><circle cx="${o.bx==null?13:o.bx}" cy="-13" r="${(o.br||8)+5}" fill="none" stroke="#D22" stroke-width="2.5" opacity=".6"/>`:""}<g transform="translate(0,8) scale(.9)" fill="#3A2A20">${E}${Mo}</g>`:`<circle r="34" fill="${sk}"/><circle cx="-35" cy="4" r="6" fill="${sk}"/><circle cx="35" cy="4" r="6" fill="${sk}"/>${HR}<circle cx="-21" cy="11" r="5" fill="#F4A79A" opacity=".6"/><circle cx="21" cy="11" r="5" fill="#F4A79A" opacity=".6"/><g fill="#3A2A20">${E}${Mo}</g>`;
+ const tw=(o.shirt||"#F4A259");
+ const trunk=`<g transform="translate(${n(hx)},${n(-hy)}) rotate(${n(o.lean||0)}) scale(${w},1)">${o.armBack?arm(-1,o.aL,HL.aL)+arm(1,o.aR,HL.aR):""}${HL.tr?`<path d="M-22,4 L-24,-62 Q0,-76 24,-62 L22,4Z" fill="${hc}" stroke="${hc}" stroke-width="12" stroke-linejoin="round" opacity=".55"/>`:""}<path d="M-6,-64 h12 v-12 h-12Z" fill="${sk}"/><path d="M-20,-8 L-27,-60 Q-24,-70 -10,-71 L10,-71 Q24,-70 27,-60 L20,-8Z" fill="${tw}"/><path d="M-22,-14 L22,-14 L24,8 Q0,14 -24,8Z" fill="${o.pants||"#4B6A9B"}"/>
+ ${o.mark==="spine"?`<path d="M0,-68 V6" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".85"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="-6" y="${-66+i*10.4}" width="12" height="7.6" rx="2.5" fill="${i>4?"#D22":"#E9D9BF"}" stroke="#B8A898" stroke-width="1"/>`).join("")}<circle cx="0" cy="-8" r="15" fill="none" stroke="#D22" stroke-width="3.5"/>`:""}
+ ${o.armBack?"":arm(-1,o.aL,HL.aL)+arm(1,o.aR,HL.aR)}<g transform="translate(0,-74) rotate(${n(o.head||0)}) translate(0,${n(-31*hd)}) scale(${hd/w},${hd})">${face}</g></g>`;
+ const legs=o.front==="R"?leg(-1,o.L,HL.lL)+leg(1,o.Rt,HL.lR):leg(1,o.Rt,HL.lR)+leg(-1,o.L,HL.lL);
+ return `<g transform="translate(${n(o.x||0)},${n(o.y||0)}) scale(${n((o.s||1)*100)/100})" ${o.op!=null?`opacity="${n(o.op*100)/100}"`:""}>${o.shadow===0?"":`<ellipse cy="2" rx="46" ry="7" fill="#000" opacity=".1"/>`}${legs}${trunk}</g>`;
+}
+const up=x=>mx(0,x),sm=x=>{x=mx(0,Math.min(1,x));return x*x*(3-2*x);};
+/* 歩き方：いずれも t（秒）の関数 */
+const W={
+ stand:()=>({}),
+ normal:t=>{const p=S(t*4.4);return {hx:p*-3,L:{fy:up(p)*13,ky:up(p)*6},Rt:{fy:up(-p)*13,ky:up(-p)*6},aL:[14+p*6,8],aR:[14-p*6,8],front:p>0?"L":"R"};},
+ /* はさみ脚：股関節内転・内旋、膝が触れ合い、つま先立ちで交差 */
+ cp:t=>{const p=S(t*3),a=up(p),b=up(-p);return {pl:.3,hx:p*-5,hy:-9,lean:p*-5,head:p*3,L:{fx:17-a*19,fy:a*10,kx:11-a*4,tip:1,rot:-13},Rt:{fx:-17+b*19,fy:b*10,kx:-11+b*4,tip:1,rot:13},aL:[36+p*6,48],aR:[36-p*6,48],front:p>0?"L":"R"};},
+ /* 動揺性歩行：体幹を左右に大きく振る */
+ dmd:t=>{const p=S(t*3.4);return {hx:p*7,lean:p*13,head:p*-7,L:{fx:-19,fy:up(p)*8},Rt:{fx:19,fy:up(-p)*8},aL:[24,4],aR:[24,4]};},
+ /* 分回し：画面右の脚を伸ばしたまま外へ回して振り出す。右の腕は曲がる */
+ hemi:t=>{const u=(t*.55)%1,sw=u<.55?S(u/.55*Math.PI):0,st=u>=.55?S((u-.55)/.45*Math.PI):0;return {hx:-6*sw+3*st,hy:sw*2,lean:-8*sw,L:{fy:st*12,ky:st*6},Rt:{fx:16+30*sw,fy:sw*9,tip:.35,rot:8},aL:[12,8],aR:[14,-112,1]};},
+ /* 失調：足を広げ、不規則にふらつく */
+ ataxic:t=>{const p=S(t*3),w=S(t*2.1)+.6*S(t*5.3+1);return {hx:p*-5+w*4,lean:w*6,head:-w*5,L:{fx:-34+w*2,fy:up(p)*12,ky:up(p)*5},Rt:{fx:34+S(t*1.7)*4,fy:up(-p)*12,ky:up(-p)*5},aL:[54+S(t*3.7)*13,14+w*8],aR:[54+S(t*3.1+2)*13,14-w*8],mouth:"flat"};},
+ /* アテトーゼ：ゆっくりくねる動き。A＝強さ 0〜1 */
+ athe:(t,A)=>{A=A==null?1:A;const f=(a,b,c)=>S(t*a+c)*.65+S(t*b+c*1.7)*.45;return {hx:f(.9,1.6,0)*4*A,lean:f(.8,1.5,1)*9*A,head:f(1.1,1.9,2)*17*A,L:{fx:-17+f(.9,1.7,3)*5*A,kx:f(1,1.8,4)*5*A,rot:f(1.2,2,1)*14*A},Rt:{fx:17+f(.8,1.5,5)*6*A,kx:f(1.1,1.7,6)*5*A,rot:f(1.3,1.9,3)*14*A},aL:[14+A*(38+f(1.1,2,2)*42),8+A*(20+f(1.3,2.2,4)*62)],aR:[14+A*(46+f(.9,1.8,5)*46),8+A*(-14+f(1.2,2.1,1)*66)]};}
+};
+/* 赤ちゃん（横向き・座位）と胎児 */
+const face=(x,y,r,e)=>`<g transform="translate(${x},${y}) scale(${r/30})"><circle r="30" fill="${SKIN}"/><path d="M-6,-29 q6,-10 10,-1" stroke="#4A3428" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="-16" cy="9" r="5" fill="#F4A79A" opacity=".6"/><circle cx="16" cy="9" r="5" fill="#F4A79A" opacity=".6"/>${e==="zz"?`<path d="M-15,1 q5,5 10,0 M5,1 q5,5 10,0" fill="none" stroke="#3A2A20" stroke-width="2.8" stroke-linecap="round"/>`:`<circle cx="-10" r="3.4" fill="#3A2A20"/><circle cx="10" r="3.4" fill="#3A2A20"/>`}<path d="M-5,11 q5,6 10,0" fill="none" stroke="#B4493A" stroke-width="2.6" stroke-linecap="round"/></g>`;
+function baby(k,x,y,s,o){o=o||{};const c=o.c||"#FFE08A",t=o.t||0,b=S(t*3)*4;let g="";
+ const st=(d,w,cc)=>`<path d="${d}" stroke="${cc||SKIN}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+ if(k==="womb")g=`<circle cy="-52" r="52" fill="#FBD3CF" stroke="#E9A19B" stroke-width="4"/><g transform="translate(2,${-52+b*.4}) rotate(18)">${st("M12,6 C34,14 26,38 4,34",24)}${st("M16,26 C2,30 -8,22 -10,14",11)}${st("M10,10 C-2,14 -8,8 -12,4",9)}<circle cx="-4" cy="-12" r="21" fill="${SKIN}"/><path d="M-16,-10 q4,4 8,0" stroke="#3A2A20" stroke-width="2.4" fill="none"/></g>`;
+ if(k==="lie")g=`<rect x="-66" y="-14" width="132" height="14" rx="7" fill="#E9DED2"/>${st(`M34,-24 L50,${-48-b} L62,${-42-b}`,11)}${st(`M26,-24 L38,${-52+b} L52,${-50+b}`,11)}<path d="M-18,-44 Q10,-54 34,-38 Q44,-26 34,-14 L-18,-14Z" fill="${c}"/>${st(`M-8,-38 L4,${-60+b}`,10)}${face(-38,-34,22,o.e)}`;
+ if(k==="sit")g=`${st("M-14,-12 L-44,-10",17,c)}${st("M14,-12 L44,-10",17,c)}<circle cx="-50" cy="-12" r="9" fill="${SKIN}"/><circle cx="50" cy="-12" r="9" fill="${SKIN}"/><path d="M-24,-4 Q-30,-52 0,-54 Q30,-52 24,-4Z" fill="${c}"/>${st(`M-20,-42 L-36,${-26+b}`,11)}${st(`M20,-42 L36,${-26-b}`,11)}${face(b*.4,-78,29,o.e)}`;
+ if(k==="crawl")g=`${st(`M34,-40 L${40+b},-12 L58,-6`,15)}${st(`M-16,-42 L${-22-b},-6`,12)}<path d="M-28,-54 Q6,-66 42,-50 Q52,-36 38,-26 Q0,-30 -26,-34Z" fill="${c}"/>${st(`M30,-38 L${28-b},-10 L46,-5`,16,c)}${st(`M-20,-42 L${-30+b},-6`,12)}${face(-44,-62,23,o.e)}`;
+ return `<g transform="translate(${n(x)},${n(y)}) scale(${s})" ${o.op!=null?`opacity="${o.op}"`:""}>${k==="womb"?"":`<ellipse cy="1" rx="62" ry="6" fill="#000" opacity=".08"/>`}${g}</g>`;}
+/* 脳（左を向いた横顔の断面風）。o.on={sp,at,ax} の強さ 0〜1 */
+function brain(o){const on=o.on||{},t=o.t||0,g=(v)=>v?1:.28;let s="";
+ s+=`<path d="M84,300 C70,262 40,262 48,236 C54,220 34,214 26,206 C22,198 44,176 48,150 C50,60 130,4 240,4 C360,4 440,84 440,186 C440,250 418,290 400,330 C392,360 398,410 404,470 L190,470 C192,430 184,404 158,398 C120,392 90,392 84,372 C80,350 92,330 84,300Z" fill="#FBE6D6" stroke="#E3BFA6" stroke-width="3"/>`;
+ s+=`<path d="M232,232 C240,280 262,300 268,340 L272,470 L306,470 L302,340 C312,300 300,262 296,232Z" fill="#F6CFC4" stroke="#D99A90" stroke-width="3"/>`;
+ s+=`<path d="M96,176 C78,140 92,92 130,78 C146,46 196,28 228,42 C262,22 318,30 338,58 C378,64 408,104 402,142 C420,172 410,212 384,226 C366,250 326,252 306,240 C286,254 244,252 232,238 C206,250 170,246 160,228 C126,232 98,208 96,176Z" fill="#F7BDB8" stroke="#D98A86" stroke-width="4"/>`;
+ s+=`<path d="M130,78 C150,96 150,112 136,128 M228,42 C222,66 232,84 250,92 M338,58 C330,82 336,98 354,108 M402,142 C382,146 370,158 368,176 M96,176 C118,170 132,178 138,194 M178,62 C184,84 176,102 190,116 M290,42 C286,70 298,86 304,100 M326,232 C330,212 346,204 360,206" fill="none" stroke="#D98A86" stroke-width="3.5" stroke-linecap="round"/>`;
+ s+=`<g opacity="${.45+.55*(on.ax||0)}"><path d="M312,262 C346,244 398,252 404,288 C408,326 366,346 334,334 C308,326 296,280 312,262Z" fill="${on.ax?"#2563EB":"#EBB1AA"}" stroke="${on.ax?"#1D4ED8":"#D98A86"}" stroke-width="4"/><path d="M322,276 C350,268 380,272 394,286 M318,294 C350,288 380,294 398,302 M324,314 C348,310 372,314 388,320" fill="none" stroke="${on.ax?"#BFD3FF":"#D98A86"}" stroke-width="3"/></g>`;
+ s+=`<g opacity="${.45+.55*(on.at||0)}"><path d="M214,176 C218,146 266,140 284,160 C298,178 280,204 252,206 C228,208 212,198 214,176Z" fill="${on.at?"#7C3AED":"#EBA9B4"}" stroke="${on.at?"#5B21B6":"#D98A86"}" stroke-width="4"/><ellipse cx="248" cy="178" rx="15" ry="10" fill="${on.at?"#C4B5FD":"#F3C6C6"}"/></g>`;
+ const pt="M262,38 C264,86 206,120 208,170 C210,214 268,226 280,290 C286,340 288,400 290,470";
+ s+=`<path d="${pt}" fill="none" stroke="${on.sp?"#C2410C":"#C9A08F"}" stroke-width="${on.sp?13:7}" stroke-linecap="round" opacity="${on.sp?1:.6}"/>`;
+ if(on.sp)s+=`<path d="${pt}" fill="none" stroke="#FFE3C7" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 26" stroke-dashoffset="${n(-t*46)}"/>`;
+ return `<g transform="translate(${o.x||0},${o.y||0}) scale(${o.s||1})">${s}</g>`;}
+/* 小さな脳アイコン（上から見た形） */
+const icon=(x,y,s,les,r)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0,-46 C-14,-54 -40,-44 -42,-14 C-46,20 -28,48 -4,46 L0,42 L4,46 C28,48 46,20 42,-14 C40,-44 14,-54 0,-46Z" fill="#F7BDB8" stroke="#D98A86" stroke-width="3"/><path d="M0,-44 V42 M-34,-18 q14,-4 18,8 M34,-18 q-14,-4 -18,8 M-34,14 q14,-6 20,6 M34,14 q-14,-6 -20,6" fill="none" stroke="#D98A86" stroke-width="3" stroke-linecap="round"/>${les?`<circle cx="19" cy="-6" r="${r||10}" fill="#D22"/>`:""}</g>`;
+window.K={kid,W,baby,brain,icon,sm,n};
+})();
+</script>
+<script>/* 5本共通の絵の部品。すべて「時刻 t」から計算する SVG（kid.js の人物を使う） */
+const {kid,W,brain,icon,sm,n}=K;
+document.body.insertAdjacentHTML("afterbegin",`<svg width="0" height="0" style="position:absolute"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10Z" fill="context-stroke"/></marker></defs></svg>`);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,u)=>a+(b-a)*u,S=Math.sin,C=Math.cos;
+const OR="#C2410C",O2="#E8710A",RD="#B91C1C",GN="#15803D",BL="#2563EB",PU="#7C3AED",PK="#DB2777",TE="#0F766E",NV="#1E3A5F",INK="#2A2523",SUB="#6B625C",BR="#8A6A4F";
+const txt=(x,y,s,z,c,a,x2)=>`<text x="${n(x)}" y="${n(y)}" font-size="${z}" fill="${c||INK}" text-anchor="${a||"middle"}" font-weight="800" ${x2||""}>${s}</text>`;
+const tl=(x,y,ls,z,c,a)=>ls.map((s,i)=>txt(x,y+i*z*1.35,s,z,c,a)).join("");
+const G=(op,s)=>op<=0?"":`<g opacity="${n(clamp(op)*100)/100}">${s}</g>`;
+const at=(x,y,s,g,r)=>`<g transform="translate(${n(x)},${n(y)}) scale(${Math.round(s*1000)/1000})${r?` rotate(${n(r)})`:""}">${g}</g>`;
+const flip=(x,g)=>`<g transform="translate(${n(2*x)},0) scale(-1,1)">${g}</g>`;
+const wid=(s,z)=>[...String(s)].reduce((a,c)=>a+(c.charCodeAt(0)<256?.62:1),0)*z;
+const pill=(x,y,s,z,c,w,tc)=>{w=w||wid(s,z)+z*1.1;return `<rect x="${n(x-w/2)}" y="${n(y-z*.98)}" width="${n(w)}" height="${n(z*1.42)}" rx="${z*.5}" fill="${c}"/>`+txt(x,y+z*.05,s,z,tc||"#fff");};
+const box=(x,y,w,h,c,f,r)=>`<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${r==null?16:r}" fill="${f||"#fff"}" stroke="${c}" stroke-width="4"/>`;
+const arr=(d,c,w,x)=>`<path d="${d}" stroke="${c}" stroke-width="${w||5}" fill="none" marker-end="url(#ar)" stroke-linecap="round" ${x||""}/>`;
+const bub=(x,y,w,h,ls,z,o)=>{o=o||{};const c=o.c||"#cbb8a6",tx=o.tx==null?x:o.tx,ty=o.ty==null?y+h/2+26:o.ty,up=ty<y;ls=[].concat(ls);const e=y+(up?-h/2:h/2);
+  if(Math.abs(ty-y)<h/2&&Math.abs(tx-x)>w/2){const X=x+(tx<x?-w/2:w/2);return `<path d="M${n(X)},${n(y-11)} L${n(tx)},${n(ty)} L${n(X)},${n(y+11)}Z" fill="#fff" stroke="${c}" stroke-width="3.5" stroke-linejoin="round"/><rect x="${n(x-w/2)}" y="${n(y-h/2)}" width="${w}" height="${h}" rx="20" fill="#fff" stroke="${c}" stroke-width="3.5"/><path d="M${n(X)},${n(y-9)} v18" stroke="#fff" stroke-width="6"/>`+tl(x,y+z*.36-(ls.length-1)*z*.675,ls,z,o.tc);}
+  return `<path d="M${n(x-14+(tx-x)*.3)},${n(e)} L${n(tx)},${n(ty)} L${n(x+14+(tx-x)*.3)},${n(e)}Z" fill="#fff" stroke="${c}" stroke-width="3.5" stroke-linejoin="round"/><rect x="${n(x-w/2)}" y="${n(y-h/2)}" width="${w}" height="${h}" rx="20" fill="#fff" stroke="${c}" stroke-width="3.5"/><path d="M${n(x-12+(tx-x)*.3)},${n(e)} h24" stroke="#fff" stroke-width="6"/>`+tl(x,y+z*.36-(ls.length-1)*z*.675,ls,z,o.tc);};
+const CV=`<svg class="cv" viewBox="0 0 1280 552"><g data-dyn="w"></g></svg>`;
+const p_=(d,s,w,f)=>`<path d="${d}" stroke="${s||BR}" stroke-width="${w==null?4:w}" fill="${f||"none"}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const ci=(x,y,r,f,s,w)=>`<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="${f||"none"}" ${s?`stroke="${s}" stroke-width="${w||4}"`:""}/>`;
+const re=(x,y,w,h,f,s,r,sw)=>`<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${r==null?4:r}" fill="${f||"none"}" ${s?`stroke="${s}" stroke-width="${sw||4}"`:""}/>`;
+/* 小物（中心が原点、およそ100×100） */
+const I={
+ house:t=>re(-36,-8,72,52,"#FFF1DC",BR)+p_("M-50,-4 L0,-46 L50,-4Z",BR,4,"#F28B50")+re(-10,14,20,30,"#B9845A",BR,2)+re(14,6,16,14,"#BFE3F5",BR,2,3),
+ hosp:t=>re(-46,-30,92,74,"#fff",BR)+re(-14,18,28,26,"#BFE3F5",BR,2)+[-36,20].map(x=>[-4,20].map(y=>re(x,y,16,13,"#BFE3F5",BR,2,3)).join("")).join("")+re(-20,-48,40,34,"#E5484D",BR,6)+p_("M0,-42 V-20 M-11,-31 H11","#fff",7),
+ town:t=>at(-30,8,.62,I.house(t))+at(26,-2,.8,I.house(t))+ci(56,28,12,"#8CC6A5")+p_("M56,40 V48",BR,5),
+ fac:(t,c)=>re(-52,-22,104,66,"#FFF7EA",BR)+re(-56,-32,112,14,c||"#8CC6A5",BR)+[-40,-14,12].map(x=>re(x,-8,18,14,"#BFE3F5",BR,2,3)).join("")+re(-10,18,22,26,"#B9845A",BR,2)+re(26,16,16,12,"#BFE3F5",BR,2,3),
+ cane:t=>p_("M-12,-40 H10 M0,-40 V44","#8A5A3C",8)+ci(0,45,5,"#444"),
+ cup:t=>p_("M-24,-20 L-18,34 Q0,42 18,34 L24,-20Z","#7AA7C7",4,"#EAF6FD")+p_("M-21,2 L-17,32 Q0,39 17,32 L21,2 Q0,8 -21,2Z","none",0,"#9BD3A6")+[-8,8].map((x,i)=>p_(`M${x},-28 q${n(6*S(t*2+i))},-8 0,-16`,"#bbb",3)).join(""),
+ chop:t=>p_("M-34,30 L26,-36 M-22,38 L36,-26","#A0522D",6)+p_("M-40,14 q-6,26 22,30 h30 q24,-6 20,-30Z","none",0,"none"),
+ bowl:t=>p_("M-40,-4 H40 Q36,36 12,38 H-12 Q-36,36 -40,-4Z",BR,4,"#F28B50")+p_("M-34,-6 Q0,-34 34,-6Z",BR,3,"#fff"),
+ meal:t=>at(-6,8,.9,I.bowl(t))+p_("M20,-44 L-2,-6 M34,-40 L8,-6","#A0522D",5),
+ spoon:t=>`<ellipse cx="-26" cy="-22" rx="15" ry="11" transform="rotate(30 -26 -22)" fill="#D5DCE3" stroke="#8795A1" stroke-width="3"/>`+p_("M-14,-14 Q2,-6 4,12","#8795A1",6)+p_("M4,12 L16,40",O2,17),
+ yen:t=>ci(0,0,38,"#FFD166",BR)+txt(0,17,"¥",48,BR),
+ doc:t=>re(-32,-40,64,84,"#fff",BR,6)+re(-14,-48,28,14,"#C9B8A6",BR,4,3)+[-18,0,18].map(y=>p_(`M-20,${y} h40`,"#cdbfb2",5)).join(""),
+ plan:t=>re(-40,-38,80,78,"#fff",BR,6)+re(-40,-38,80,18,O2,BR,6)+[0,1,2,3,4].map(i=>[0,1,2].map(j=>re(-34+i*14,-14+j*17,11,13,(i+j*2)%4===1?"#8CC6A5":(i*j)%5===2?"#FFD166":"#F1E9E1",0,2)).join("")).join(""),
+ tel:t=>p_("M-34,-30 q-8,38 30,62 q18,12 32,0 l-10,-18 -16,6 q-20,-14 -26,-32 l10,-14 -8,-16Z","#1E3A5F",3,"#5B8DBE"),
+ stair:t=>p_("M-46,42 V24 H-22 V6 H2 V-12 H26 V-30 H48 V42Z",BR,4,"#E9DCCB"),
+ step:t=>p_("M-50,42 H-4 V6 H50 V42Z",BR,4,"#E9DCCB"),
+ ramp:t=>p_("M-54,42 L6,8 H52 V42Z",GN,4,"#D6EBDD"),
+ rail:t=>p_("M-46,42 V24 H-22 V6 H2 V-12 H26 V42Z",BR,4,"#E9DCCB")+p_("M-46,-12 L30,-54",O2,8)+p_("M-40,-14 V22 M20,-46 V-14",O2,5),
+ bus:t=>re(-48,-30,96,56,"#5B8DBE",BR,10)+[-40,-14,12].map(x=>re(x,-20,21,20,"#EAF6FD",BR,3,3)).join("")+ci(-26,28,10,"#444")+ci(26,28,10,"#444"),
+ book:t=>p_("M0,-26 Q-24,-40 -46,-28 V32 Q-24,20 0,34 Q24,20 46,32 V-28 Q24,-40 0,-26Z",BR,4,"#fff")+p_("M0,-26 V34 M-36,-14 q16,-6 26,2 M-36,2 q16,-6 26,2 M36,-14 q-16,-6 -26,2 M36,2 q-16,-6 -26,2","#cdbfb2",4),
+ work:t=>re(-40,-14,80,50,"#A0714A",BR,6)+p_("M-14,-14 v-12 h28 v12",BR,6)+p_("M-40,8 H40",BR,3)+re(-7,2,14,12,"#FFD166",BR,3,3),
+ med:t=>re(-40,-22,80,58,"#fff",BR,10)+p_("M-14,-22 v-12 h28 v12",BR,6)+p_("M0,-10 V24 M-17,7 H17","#E5484D",11),
+ people:t=>[-30,30,0].map((x,i)=>ci(x,-14+(i===2?4:0)+S(t*2+i)*2,13,"#F9D3B4",BR,3)+p_(`M${x-20},38 q0,-36 20,-36 q20,0 20,36Z`,BR,3,["#8CC6A5","#5B8DBE","#F4A259"][i])).join(""),
+ shirt:t=>p_("M-16,-36 L-46,-18 L-36,2 L-26,-4 V38 H26 V-4 L36,2 L46,-18 L16,-36 Q0,-22 -16,-36Z",BR,4,"#8FB8E8")+[-8,6,20].map(y=>ci(0,y,3,"#fff",BR,2)).join(""),
+ pants:t=>p_("M-24,-38 H24 L30,40 H8 L0,-8 L-8,40 H-30Z",BR,4,"#5B7DB1"),
+ brush:t=>p_("M-40,22 L22,-22","#5B8DBE",9)+p_("M14,-30 L34,-44 L42,-32 L24,-18Z",BR,3,"#EAF6FD")+at(0,0,1,`<g transform="translate(${n(S(t*8)*3)},0)">${ci(34,-8,5,"#CFEAF8")}${ci(44,-18,4,"#CFEAF8")}</g>`),
+ bath:t=>p_("M-48,-4 H48 Q46,34 24,36 H-24 Q-46,34 -48,-4Z",BR,4,"#EAF6FD")+[-20,2,22].map((x,i)=>p_(`M${x},-14 q${n(7*S(t*2+i))},-10 0,-22`,"#9CC7DE",4)).join(""),
+ toilet:t=>re(-26,-44,40,36,"#fff",BR,6)+p_("M-28,-6 H36 Q34,22 10,26 V42 H-18 V24 Q-28,14 -28,-6Z",BR,4,"#fff"),
+ walk:t=>at(0,46,.5,kid({...W.normal(t),shirt:"#8CC6A5",pants:"#4A4A55",shadow:0,lg:1.1})),
+ cart:t=>p_("M-46,-30 H-34 L-20,14 H28 L38,-16 H-28",BR,5)+ci(-12,30,7,"#444")+ci(22,30,7,"#444"),
+ pot:t=>re(-30,-10,60,42,"#C9CED6",BR,8)+p_("M-30,2 h-12 M30,2 h12 M-34,-14 H34",BR,6)+[-10,10].map((x,i)=>p_(`M${x},-22 q${n(6*S(t*2+i))},-10 0,-20`,"#bbb",4)).join(""),
+ wash:t=>re(-34,-42,68,86,"#fff",BR,8)+ci(0,8,22,"#CFEAF8",BR)+`<g transform="translate(0,8) rotate(${n(t*160%360)})">${p_("M-12,0 q6,-10 12,0 q6,10 12,0","#5B8DBE",5)}</g>`+ci(18,-30,4,O2),
+ pill:t=>`<g transform="rotate(-35)">`+re(-36,-15,72,30,"#fff",BR,15)+p_("M0,-15 H21 a15,15 0 0 1 0,30 H0Z",BR,4,"#E5484D")+`</g>`,
+ train:t=>re(-34,-42,68,70,"#8CC6A5",BR,12)+re(-24,-30,48,26,"#EAF6FD",BR,4,3)+ci(-18,14,5,"#FFD166")+ci(18,14,5,"#FFD166")+p_("M-26,28 L-36,44 M26,28 L36,44",BR,5),
+ button:t=>ci(0,0,30,"#8FB8E8",BR)+ci(0,0,20,"none","#6d93c4",3)+[[-7,-7],[7,-7],[-7,7],[7,7]].map(a=>ci(a[0],a[1],3.6,"#fff",BR,2)).join(""),
+ key:t=>re(-48,-22,96,46,"#E8EAEE",BR,6)+[0,1,2].map(j=>[0,1,2,3,4,5].map(i=>re(-41+i*14,-15+j*12,10,8,(Math.floor(t*3)%18)===i+j*6?O2:"#fff",0,2)).join("")).join(""),
+ clock:t=>ci(0,0,38,"#fff",BR,5)+p_("M0,0 V-24",INK,5)+`<g transform="rotate(${n(t*60%360)})">${p_("M0,6 V-28",RD,3)}</g>`+ci(0,0,4,INK),
+ drop:t=>p_("M0,-34 Q26,2 22,14 A23,23 0 1 1 -22,14 Q-26,2 0,-34Z","#5B9BD5",3,"#A9D6F5"),
+ ruler:t=>re(-50,-14,100,28,"#FFD166",BR)+[0,1,2,3,4,5,6,7,8].map(i=>p_(`M${-40+i*10},-14 v${i%2?9:15}`,BR,3)).join(""),
+ goban:t=>{let s=re(-46,-46,92,92,"#E9B872",BR,4);for(let i=0;i<5;i++)s+=p_(`M-36,${-36+i*18} H36 M${-36+i*18},-36 V36`,"#9A6B35",2);[[0,0,1],[18,0,0],[0,18,0],[-18,-18,1],[18,18,1],[-18,18,0],[36,-18,1]].forEach(a=>s+=ci(a[0],a[1],8,a[2]?"#222":"#fff","#555",1.5));return s;},
+ brace:t=>p_("M-10,-44 V20 Q-10,30 4,30 H34",BL,9)+p_("M14,-44 V12 Q16,20 34,22","#F9D3B4",16)+re(-18,-40,42,10,BL,0,4)+re(-18,-10,42,9,BL,0,4)+p_("M-14,34 H40",BL,8),
+ leg:t=>p_("M-18,-46 H18 L12,-6 H-12Z",BR,4,"#F9D3B4")+p_("M0,-6 V28","#8795A1",10)+p_("M-12,28 H12 Q34,32 34,42 H-14Z",BR,4,"#6B625C"),
+ arm:t=>{const a=9+S(t*3)*9;return p_("M-46,-14 L0,-10 V12 L-46,16Z",BR,4,"#F9D3B4")+p_("M0,1 H18","#8795A1",11)+`<g transform="translate(18,1)">`+`<g transform="rotate(${n(-a)})">${p_("M0,0 Q14,-20 32,-8","#8795A1",7)}</g><g transform="rotate(${n(a)})">${p_("M0,0 Q14,20 32,8","#8795A1",7)}</g></g>`;},
+ walker:t=>p_("M-34,-34 L-40,44 M34,-34 L40,44 M-18,-40 L-14,30 M18,-40 L14,30 M-34,-34 H34 M-37,6 H37","#8795A1",6)+p_("M-38,-36 h14 M24,-36 h14",O2,9),
+ cuff:t=>p_("M-40,20 Q-20,-16 10,-12 Q34,-8 34,8 Q30,24 4,24Z",BR,4,"#F9D3B4")+re(-6,-20,20,48,O2,BR,5)+p_("M2,-20 L30,-46","#8795A1",6)+`<ellipse cx="36" cy="-50" rx="9" ry="7" fill="#D5DCE3" stroke="#8795A1" stroke-width="3"/>`,
+ btnaid:t=>re(-46,-9,44,20,O2,BR,8)+p_("M-2,0 L14,0 Q26,-20 40,0 Q26,20 14,0","#8795A1",5)+ci(28,0,6,"#8FB8E8",BR,2),
+ typeaid:t=>p_("M-40,-30 Q-10,-40 14,-22 L6,4 L-40,0Z",BR,4,"#F9D3B4")+re(-14,-38,16,42,O2,BR,4)+p_(`M0,-6 L22,${n(26+S(t*6)*4)}`,"#8795A1",6)+re(2,34,44,12,"#E8EAEE",BR,3,3),
+ scope:t=>p_("M-44,-34 H-16 V-10 H-44Z",BR,4,"#5B8DBE")+p_("M-16,-22 Q20,-24 20,6 Q20,30 40,32","#333",6)+ci(41,32,6,"#FFD166",BR,2),
+ xray:t=>re(-42,-42,84,84,"#26323F",BR,8)+p_("M-6,-30 q-16,14 -4,28 q10,14 2,34","#DDE8F0",9)+ci(-2,n(-24+(t*22)%50),7,"#fff"),
+ rx:t=>re(-30,-40,60,80,"#fff",NV,6)+txt(0,-14,"処方",20,NV)+p_("M-18,2 h36 M-18,16 h36","#b9c6d6",5)+ci(16,30,7,"none",RD,3),
+ speech:t=>re(-40,-32,80,50,"#fff",BR,14)+p_("M-14,18 L-20,36 L4,18",BR,4,"#fff")+[-18,0,18].map((x,i)=>ci(x,-7+S(t*5+i)*3,5,O2)).join(""),
+ yes:t=>ci(0,0,30,"none",GN,10),no:t=>p_("M-24,-24 L24,24 M24,-24 L-24,24",RD,11),
+ card:t=>re(-34,-28,68,56,"#fff",BR,6)+ci(0,-2,15,"#E5484D")+p_("M0,-16 q2,-8 8,-8",GN,4),
+ jelly:t=>p_(`M-26,24 Q${n(-24+S(t*5)*3)},-14 ${n(-10+S(t*5)*4)},-16 H${n(12+S(t*5)*4)} Q${n(24+S(t*5)*3)},-12 26,24Z`,"#C77",3,"#F7A8B8")+p_("M-38,28 H38",BR,6),
+ ball:t=>ci(0,0,34,"#F4A259",BR)+p_("M-34,0 H34 M0,-34 V34 M-24,-24 Q0,0 -24,24 M24,-24 Q0,0 24,24",BR,3)
+};
+const ic=(k,x,y,s,t,a)=>at(x,y,s||1,I[k](t||0,a));
+/* 人物 */
+const ROLE={dr:["医師",NV,"#4A3428"],ns:["看護師",PK,"#5a3a28",1],cw:["介護福祉士","#D97706","#4A3428",1],pt:["PT",BL,"#3a2a20"],ot:["OT",GN,"#6b4a30",1],st:["ST",PU,"#4A3428",1],po:["義肢装具士","#92400E","#2f2620"],msw:["MSW",TE,"#4A3428",1],cm:["ケアマネ",OR,"#5a4030"],ah:["あはき師","#4D7C0F","#3a2a20"],nu:["管理栄養士","#65A30D","#4A3428",1]};
+const AD={hd:.88,lg:1.18,w:1.1,pants:"#4A4A55"};
+const man=(x,y,s,o)=>kid(Object.assign({},AD,{x,y,s},o));
+const pro=(r,x,y,s,t,o)=>{const R_=ROLE[r];o=o||{};return man(x,y,s,Object.assign({shirt:R_[1],hair:R_[2],girl:R_[3],head:S(t*1.3+x)*3,aL:[14,10],aR:[14,10],eye:"smile"},o))+(o.nolab?"":pill(x,y+30*Math.max(.8,s),o.lab||R_[0],o.lz||20,R_[1]));};
+/* Aさん：麻痺は右手足（画面では左側）。cane=左手の杖、afo=装具 */
+const APP={hair:"#A8A29C",shirt:"#A3BE8C",pants:"#6B7280"};
+const asan=(x,y,s,t,o)=>{o=o||{};const w=o.walk?S(t*3.2):0,cx=48+Math.abs(w)*2;
+ const b={...AD,...APP,aL:[6,18],aR:o.cane?[12,10]:[14,10],eye:o.eye||"open",mouth:o.mouth,head:S(t*1.1)*3,...(o.walk?{lean:w*3,L:{fy:Math.max(0,w)*(o.afo?9:3),fx:-16-Math.max(0,w)*(o.afo?2:8),afo:o.afo},Rt:{fy:Math.max(0,-w)*11,ky:Math.max(0,-w)*5}}:{L:{afo:o.afo}}),...(o.o||{})};
+ return (o.cane?at(x,y,s,p_(`M${cx-12},-112 H${cx+10} M${cx},-112 L${cx+5},-2`,"#8A5A3C",7)):"")+man(x,y,s,b);};
+/* 座る（正面） */
+const seat=(x,y,s,t,o,chair)=>at(x,y,s,(chair==="wc"?re(-40,-118,80,66,"#7C93B0",0,10)+ci(-44,-26,30,"none","#444",7)+ci(44,-26,30,"none","#444",7)+re(-38,-54,76,14,"#5B7DB1",0,6):re(-38,-120,76,70,"#D7B58E",BR,8)+re(-42,-54,84,14,"#C29A6C",BR,5)+p_("M-34,-40 V0 M34,-40 V0",BR,8)))+man(x,y,s,Object.assign({},APP,{hy:-50,L:{fx:-17,kx:-6},Rt:{fx:17,kx:6},aL:[10,-22],aR:[10,-22],shadow:0,lg:1.18},o));
+/* ベッド：up=0 ねている 〜 1 すわっている */
+const bed=(x,y,s,t,up,o)=>{up=clamp(up||0);const r=-88*(1-up)+(-18*up);
+ return at(x,y,s,re(-150,-44,300,24,"#fff",BR,8)+re(-156,-26,312,14,"#C9B8A6",BR,5)+p_("M-140,-12 V6 M140,-12 V6",BR,8)+p_("M-156,-80 V-12 M156,-60 V-12",BR,9)+`<g transform="translate(${n(lerp(-26,-40,up))},${n(-52)}) rotate(${n(r)}) translate(0,50)">${kid(Object.assign({},APP,{hd:.88,w:1.05,lg:.54,shadow:0,L:{fx:-12},Rt:{fx:12},aL:[8,6],aR:[8,6]},o))}</g>`+p_(`M-34,${n(-66)} Q40,${n(-92)} 140,-66 V-34 H-34Z`,"#8FA9C7",3,"#BFD3EA"));};
+/* 車椅子（横）に乗る人 */
+const wheel=(x,y,s,t,o)=>{o=o||{};const a=(o.spin||0);return at(x,y,s,p_("M-34,-96 H-20 L-14,-46 H26 L36,-10 H50","#5B7DB1",7)+(o.empty?"":p_("M-4,-92 Q-14,-60 -4,-50 H28 L34,-14 H48",o.pants||"#4A4A55",17)+p_("M-6,-98 L-4,-58",o.shirt||"#8CC6A5",30)+p_(`M-2,-90 L${n(10+S(t*3)*4)},-66 L${o.power?26:n(4+S(t*3)*8)},-56`,"#F9D3B4",10)+ci(-4,-134,21,"#F9D3B4")+p_("M-25,-134 Q-26,-160 -2,-158 Q18,-156 17,-142 Q0,-146 -12,-140 Q-16,-130 -20,-126Z","none",0,o.hair||"#4A3428")+ci(8,-134,3,"#3A2A20"))+(o.power?re(-22,-40,44,20,"#333",0,5)+p_("M28,-56 V-68","#333",6)+ci(28,-70,5,RD)+ci(-14,-14,15,"#fff","#444",6)+ci(38,-10,11,"#fff","#444",6):ci(-8,-32,33,"none","#444",6)+`<g transform="translate(-8,-32) rotate(${n(a)})">${p_("M-30,0 H30 M0,-30 V30 M-21,-21 L21,21 M21,-21 L-21,21","#aaa",2)}</g>`+ci(40,-9,9,"#fff","#444",5)));};
+/* ICFの全体図：o.op=要素ごとの表示、o.txt=中身 */
+const ICF={hc:[640,56,300,"健康状態",RD],bd:[250,252,300,"心身機能・身体構造",BL],ac:[640,252,250,"活動",GN],pa:[1010,252,250,"参加",OR],en:[430,440,300,"環境因子",PU],pe:[850,440,300,"個人因子",TE]};
+const icfMap=(t,o)=>{const op=k=>o.op?o.op(k):1,h=o.h||84,f=clamp(o.flow||0);let s="";
+ const L=(d,ks)=>{const v=Math.min(...ks.map(op))*(o.flow==null?1:f);return G(v,`<path d="${d}" stroke="#b9ab9d" stroke-width="6" fill="none" marker-end="url(#ar)" marker-start="url(#ar)"/><path d="${d}" stroke="${O2}" stroke-width="4" fill="none" stroke-dasharray="4 26" stroke-dashoffset="${n(S(t*.9)*70)}" stroke-linecap="round"/>`);};
+ s+=L("M640,106 V202",["hc","ac"])+L("M560,106 L300,202",["hc","bd"])+L("M720,106 L980,202",["hc","pa"])+L("M404,252 H510",["bd","ac"])+L("M769,252 H880",["ac","pa"])+L("M470,390 L600,304",["en","ac"])+L("M810,390 L680,304",["pe","ac"])+L("M370,390 L280,304",["en","bd"])+L("M910,390 L990,304",["pe","pa"]);
+ for(const k in ICF){const [x,y,w,l,c]=ICF[k],q=o.txt&&o.txt[k],hot=o.hot===k,H=q&&q.length?h+14:h-10;s+=G(op(k),`<g transform="translate(${x},${y}) scale(${hot?1.06:1})">`+(hot?re(-w/2-7,-H/2-7,w+14,H+14,"#FFE2C2",0,22):"")+box(-w/2,-H/2,w,H,c)+txt(0,q&&q.length?-H/2+31:9,l,l.length>7?24:27,c)+(q||[]).map((v,i)=>txt(0,-H/2+31+(q.length>1?25:31)*(i+1),v,q.length>1?20:22)).join("")+`</g>`);}
+ return s;};
+const HTML={},DRAW={};
+/* ===== 型：オープニング・クイズ・まとめ・表 ===== */
+const T={
+ title(no,h1,su,goals){const m=location.pathname;return `<div class="bgc"></div><svg width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;left:0;top:0"><g data-dyn="w"></g></svg><div class="ttl"><div class="kicker">リハビリ国試対策　総論シリーズ　${no} / 5</div><h1>${h1}</h1><div class="su">${su}</div></div>`+(goals?`<div class="goals">${goals.map((g,i)=>`<div class="goal rv lft d${i+1}" data-on="goal"><span>${i+1}</span><div>${g[0]}<small>${g[1]}</small></div></div>`).join("")}</div>`:"");},
+ quiz(Q,done){return `<div class="content quiz"><div class="qa">${Q.map((q,k)=>`<div class="qc rv" data-on="q${k+1}" ${k<Q.length-1?`data-off="q${k+2}"`:""}><span class="qn">Q${k+1}</span><span class="exam src">${q[0]}</span><div class="qt">${q[1]}</div><div class="chs ${Math.max(...q[2].map(c=>c.length))>13?"one":""} ${q[2].length===2?"ox":""}">${q[2].map((c,i)=>`<span class="ch" ${i===q[3]?`data-cls="a${k+1}:correct"`:""}><i>${q[2].length===2?"":i+1}</i>${c}</span>`).join("")}</div><div class="ex rv" data-on="a${k+1}">${q[4]}</div></div>`).join("")}</div><div class="score">${Q.map((q,k)=>`<div class="sl" data-cls="a${k+1}:ok"><i></i>Q${k+1}</div>`).join("")}<div class="done rv pop" data-on="done">${done||"全問正解！"}</div></div></div>`;},
+ sum(P,end){return `<div class="content summ"><h2 class="st">今日の<em>まとめ</em></h2><div class="grid ${P.length>3?"five":""}">${P.map((p,i)=>`<div class="pt rv" data-on="p${i+1}" data-hl="p${i+1}"><div class="n">${i+1}</div><h4>${p[0]}</h4><p>${p[1]}</p></div>`).join("")}</div>${CV}<div class="end rv pop" data-on="end">${end}</div></div>`;},
+ table(H,R,st){return `<table class="tb" style="${st||""}"><tr>${H.map((h,i)=>`<th class="k${i}">${h}</th>`).join("")}</tr>${R.map(r=>`<tr class="rv" data-on="${r[0]}" data-hl="${r[0]}">${r.slice(1).map((c,i)=>`<td class="k${i}">${c}</td>`).join("")}</tr>`).join("")}</table>`;}
+};
+/* cue からの経過秒 */
+const since=(t,c,k)=>Math.max(0,t-c.ct(k)),grow=(t,c,k,d)=>sm(since(t,c,k)/(d||.7));
+/* ===== 追加の部品 ===== */
+const cd=(x,y,w,h,c,ti,z)=>box(x,y,w,h,c,"#fff",18)+re(x,y,w,54,c,0,16)+txt(x+w/2,y+39,ti,z||30,"#fff");
+const glow=(x,y,w,h)=>re(x-8,y-8,w+16,h+16,"#FFD9A8",0,24);
+const seq=(t,c,k,i,g,d)=>sm((since(t,c,k)-(d||0)-i*(g||.6))/.6);
+const exm=(x,y,s,z)=>pill(x,y,"国試 "+s,z||18,NV);
+const bars=(x,y,s)=>at(x,y,s,p_("M-120,-78 H120 M-100,-78 V0 M100,-78 V0","#8795A1",8));
+const stairs=(x,y,s)=>at(x,y,s,p_("M-90,0 V-26 H-40 V-52 H10 V-78 H60 V-104 H100 V0Z",BR,4,"#E9DCCB"));
+</script>
+<script>/* 第5本 Aさんの物語 */
+const WK=["1日目","2・3日目","2週目","4週目","6週目","8・10週目","退院前","生活期"],WC=[RD,RD,RD,O2,O2,O2,O2,GN];
+/* 上の時間の線＋右の「3つの問い」。R=[cue,見出し,文の行,色] */
+const story=(t,c,no,place,R,art)=>{let s=p_("M60,30 H1220","#D9C7B6",8);
+ WK.forEach((w,i)=>{const x=80+i*160,on=i===no;s+=on?pill(x,38,w,26,WC[i],150):ci(x,30,i<no?11:9,i<no?WC[i]:"#fff",i<no?"#fff":"#b9ab9d",4)+txt(x,64,w,17,i<no?WC[i]:"#a79a8e");});
+ s+=`<clipPath id="stg"><rect x="22" y="78" width="868" height="462" rx="20"/></clipPath>`+re(22,78,868,462,"#FFF7EC","#f0d9c6",20)+`<g clip-path="url(#stg)">${art}</g>`+pill(24+wid(place,24)/2+30,112,place,24,NV);
+ R.forEach((r,i)=>{const y=78+i*156,h=150,o=c.has(r[0])?grow(t,c,r[0]):0;s+=G(.35+.65*o,(c.now===r[0]?glow(908,y,350,h):"")+box(908,y,350,h,r[3],"#fff",16)+re(908,y,350,42,r[3],0,14)+txt(1083,y+31,r[1],25,"#fff"))+G(o,tl(1083,y+42+(h-42)/2+(r[2].length>1?-8:11),r[2],r[2].some(v=>wid(v,28)>330)?24:28,r[4]||INK));});return s;};
+const FLR=(y)=>re(22,y||500,868,60,"#EFE0CF",0,0),STG=(n,a)=>({html:`<div class="content">${CV}</div>`});
+["s2","s3","s4","s5","s6","s7","s8","s9","s10","s11"].forEach(k=>HTML[k]=`<div class="content">${CV}</div>`);
+HTML.s1=T.title(5,"Aさんの物語","脳梗塞から、囲碁クラブに戻るまで");
+DRAW.s1=(t,c)=>{let g="";const b=grow(t,c,"box",.8),a=grow(t,c,"ask");
+ g+=p_("M660,560 H1240","#D9C7B6",8)+ic("hosp",740,500,1.2,t)+ic("goban",1170,490,1.35,t)+asan(870+((t*26)%190),556,1.15,t,{walk:1,cane:1,afo:1,eye:"smile"});
+ g+=G(a*(1-b),["ICF","職種","評価","道具"].map((w,i)=>at(700+i*160,190+S(t*2+i)*8,1,pill(0,0,w,38,[PU,GN,BL,"#92400E"][i]))).join(""));
+ g+=G(b,[["いつ？",RD],["だれが？",GN],["何が変わった？",OR]].map((w,i)=>G(seq(t,c,"box",i,.9,2.6),box(80,270+i*106,500,88,w[1],"#fff",20)+ci(132,314+i*106,26,w[1])+txt(132,325+i*106,i+1,30,"#fff")+txt(350,328+i*106,w[0],40,w[1]))).join(""));
+ c.el("w").innerHTML=g;};
+DRAW.s2=(t,c)=>{let g="";const go=c.has("go"),il=grow(t,c,"ill");
+ const p1=1-grow(t,c,"go"),p2=grow(t,c,"go")*(1-il);
+ g+=G(p1,re(20,20,800,520,"#FFF7EC","#f0d9c6",22)+re(23,480,794,57,"#EFE0CF",0,18)+ic("house",210,300,3.2,t)+asan(470,500,1.4,t,{eye:"smile"})+man(630,500,1.24,{girl:1,shirt:"#E8A0B4",hair:"#8b8782",eye:"smile",head:S(t)*4})+pill(470,528,"Aさん",24,OR)+pill(630,528,"妻",24,PK));
+ g+=G(p2,re(20,20,800,520,"#FFF7EC","#f0d9c6",22)+[[180,"#5B8DBE",0],[660,"#F4A259",1]].map(q=>seat(q[0],490,1.35,t,{shirt:q[1],hair:q[2]?"#7d7873":"#d5d0ca",eye:"smile",head:S(t*1.5+q[2])*5},"ch")).join("")+seat(420,420,1.35,t,{eye:"smile",aR:[30+S(t*2)*14,-20]},"ch")+re(290,380,260,20,"#A0714A",BR,6)+p_("M310,400 V500 M530,400 V500",BR,10)+at(420,330,1.0,ic("goban",0,0,.95,t))+pill(420,528,"週に1回の囲碁クラブ",26,GN));
+ g+=G(il,re(20,20,800,520,"#E9E6EC","#b9b3c2",22)+`<g transform="translate(400,470) rotate(-78)">${kid({...AD,...APP,x:0,y:110,s:1.35,shadow:0,mouth:"flat",aL:[4,4],aR:[30,20],hlc:RD,hl:{lL:1,aL:1}})}</g>`+man(700,490,1.2,{girl:1,shirt:"#E8A0B4",hair:"#8b8782",mouth:"o",aL:[70+S(t*6)*10,20]})+bub(690,120,190,70,"お父さん！",28,{c:PK,tx:700,ty:200})+pill(330,90,"右の手足が動かない",30,RD)+pill(330,150,"言葉が出にくい",30,RD));
+ const R=[["who","年齢","72歳・男性",NV],["who","家族","妻と2人暮らし",PK],["go","楽しみ","週1回の囲碁クラブ",GN],["ill","ある朝","右の手足の麻痺",RD]];
+ R.forEach((r,i)=>{const y=20+i*118;g+=G(r[0]==="who"?seq(t,c,"who",i,2.4,1):grow(t,c,r[0]),(c.now===r[0]&&i>1?glow(844,y,414,104):"")+box(844,y,414,104,r[3],"#fff",16)+txt(866,y+36,r[1],22,r[3],"start")+txt(1051,y+80,r[2],33));});
+ g+=txt(1051,526,"※人物と経過は、学習用の架空のものです",19,SUB);c.el("w").innerHTML=g;};
+DRAW.s3=(t,c)=>{const am=c.has("sym")?0:1,u=clamp(since(t,c,"amb")/3.5);let a=FLR();
+ if(am)a+=ic("hosp",720,330,3.4,t)+at(lerp(120,470,sm(u)),440+S(t*20)*1.2,1.7,re(-70,-60,130,74,"#fff",BR,8)+p_("M60,-60 h20 l24,34 v40 h-44Z",BR,4,"#fff")+p_("M-20,-40 v34 M-37,-23 h34",RD,10)+re(-70,-6,174,8,RD)+ci(-34,18,16,"#444")+ci(68,18,16,"#444")+re(20,-74,20,14,S(t*12)>0?"#2563EB":"#93C5FD",BR,4,3));
+ else a+=bed(360,470,1.5,t,.02,{mouth:"flat"})+(c.has("dr")?"":ic("med",120,220,1.2,t))+(c.has("dr")?pro("dr",690,490,1.35,t,{nolab:1,aL:[50,10]})+ic("rx",575,250+S(t*2)*5,1.4,t)+bub(250,200,300,96,["明日から","リハビリ開始！"],28,{c:NV,tx:470,ty:215}):pill(400,190,"右片麻痺",32,RD)+pill(400,250,"軽い失語症",32,RD));
+ c.el("w").innerHTML=story(t,c,0,"病院",[["amb","何が起きた？",["脳梗塞"],RD],["dr","だれが？",["医師"],NV],["dr","何をした？",["治療と同時に","リハビリを処方"],OR]],a);};
+DRAW.s4=(t,c)=>{const d3=c.has("d3");let a=FLR();
+ if(!d3){const u=grow(t,c,"d2",3);a+=bed(430,470,1.5,t,u,{eye:u>.5?"smile":"open"})+pro("ns",110,490,1.2,t,{nolab:1,aR:[60,10]})+pro("pt",790,490,1.2,t,{nolab:1,aL:[60,10]})+pill(110,522,"看護師：血圧",22,PK)+pill(790,522,"PT：起こす",22,BL)+(c.has("why")?pill(590,132,"寝たまま → 筋力・関節が落ちる",27,RD)+pill(590,188,"だから 早期離床",32,GN):u>.8?pill(600,150,"5分 座れた！",34,GN):"");}
+ else a+=seat(330,490,1.6,t,{eye:c.has("toro")?"smile":"open",aR:[30,-100]},"ch")+pro("st",640,490,1.35,t,{nolab:1,aL:[56,10]})+pill(640,522,"ST",26,PU)+(c.has("toro")?ic("cup",480,300,1.6,t)+pill(440,186,"とろみのお茶",32,GN)+pill(440,130,"3回未満 ＝ 異常",28,RD):ic("clock",130,250,1.5,t)+txt(130,340,"30秒",32)+ic("drop",470,230,1.1,t)+ic("drop",550,230,1.1,t)+txt(510,310,"2回",36,RD));
+ c.el("w").innerHTML=story(t,c,1,"急性期の病棟",d3?[["d3","だれが？",["ST"],PU],["d3","何をした？",["反復唾液嚥下テスト"],BL],["toro","何が変わった？",["とろみをつけて","安全に飲める"],OR]]:[["d2","だれが？",["看護師・PT"],BL],["d2","何をした？",["体を起こす"],GN],["why","なぜ早く？",["寝たままだと","筋力も関節も落ちる"],OR]],a);};
+DRAW.s5=(t,c)=>{const m=c.has("msw");let a=FLR()+man(260,500,1.2,{girl:1,shirt:"#E8A0B4",hair:"#8b8782",mouth:m?undefined:"flat",eye:m?"smile":"open",head:m?0:6})+pill(260,528,"妻",24,PK);
+ a+=G(c.has("worry")?1-grow(t,c,"msw"):0,bub(430,132,320,60,"入院費は、どうしよう",26,{tx:275,ty:200})+ic("yen",640,132,.8,t)+(since(t,c,"worry")>1.8?bub(640,250,330,64,"このあと、どこへ？",28,{tx:326,ty:266}):""));
+ a+=G(grow(t,c,"msw"),pro("msw",680,500,1.35,t,{nolab:1,aL:[60,10]})+pill(680,528,"MSW",26,TE)+ic("doc",480,352,1.25,t)+txt(480,440,"使える制度",26,TE)+ic("hosp",480,190,1.1,t)+txt(480,266,"回復期の病院",26,TE));
+ c.el("w").innerHTML=story(t,c,2,"急性期の病院",[["msw","だれが？",["MSW"],TE],["msw","何をした？",["制度を調べ","転院先を探す"],BL],["m","何が変わった？",["見通しがもてた","は32-72"].slice(0,1),OR]],a);};
+DRAW.s6=(t,c)=>{let a="";const h=c.has("hope"),go=c.has("goal");
+ a+=["dr","ns","pt","ot","st","msw"].map((r,i)=>pro(r,110+i*138,360,.86,t,{nolab:1})).join("")+re(60,350,780,56,"#C98F5A",BR,18)+["医師","看護師","PT","OT","ST","MSW"].map((s,i)=>pill(110+i*138,386,s,21,[NV,PK,BL,GN,PU,TE][i])).join("")+seat(450,530,.95,t,{eye:"smile"},"wc");
+ if(h&&!go)a+=bub(220,466,330,80,["また、みんなと","碁を打ちたい"],26,{c:OR,tx:404,ty:440})+ic("goban",660,468,.95,t);
+ if(go)a+=G(grow(t,c,"goal"),box(36,418,360,112,GN,"#F1FBF4")+txt(216,450,"活動の目標",24,GN)+tl(216,482,["杖で外を歩く","左手で碁石を持つ"],24)+G(seq(t,c,"goal",0,1,4.2),box(506,418,360,112,OR,"#FFF7EC")+txt(686,450,"参加の目標",24,OR)+txt(686,498,"囲碁クラブに通う",30)));
+ c.el("w").innerHTML=story(t,c,3,"回復期リハビリ病棟",[["conf","だれが？",["チーム全員"],NV],["goal","何をした？",["目標を1つにした"],GN],["fim","Aさんの今",["FIM 64点","着替えに手伝い"],PK]],a);};
+DRAW.s7=(t,c)=>{const w=c.has("walk"),po=c.has("po")&&!w;let a=FLR();
+ if(!c.has("po"))a+=asan(400,500,1.6,t,{walk:1,eye:"open",mouth:"flat"})+pill(630,440,"つま先が引っかかる",28,RD)+(S(t*3.2)>.2?p_("M330,508 l-20,-12 M326,488 l-26,-2",RD,6):"");
+ if(po)a+=G(grow(t,c,"po"),pro("dr",130,500,1.35,t,{nolab:1,aR:[56,10]})+ic("rx",250,300,1.2,t)+arr("M310,300 H400",O2,10)+pro("po",490,500,1.35,t,{nolab:1,aR:[56,10]})+arr("M620,300 H680",O2,10)+ic("brace",770,300,1.9,t)+pill(130,528,"処方",26,NV)+pill(490,528,"型をとって作る",26,"#92400E")+pill(770,430,"短下肢装具",28,BL));
+ if(w)a+=asan(lerp(180,560,(since(t,c,"walk")*.09)%1),500,1.35,t,{walk:1,cane:1,afo:1,eye:"smile"})+pro("pt",770,500,1.35,t,{nolab:1,aL:[56,10]})+pill(500,140,"かかとから、つく",34,GN);
+ c.el("w").innerHTML=story(t,c,4,"回復期リハビリ病棟",[["trip","困りごと",["右のつま先が","引っかかる"],RD],["po","だれが？",["医師・義肢装具士","PT"],BL],["walk","何が変わった？",["装具と杖で","平らな所を歩ける"],OR]],a);};
+DRAW.s8=(t,c)=>{let a=FLR();const st=c.has("st"),n=c.has("ns")&&!st,o=!c.has("ns");
+ if(o){a+=pro("ot",730,500,1.35,t,{nolab:1,aL:[50,10]})+pill(730,528,"OT",26,GN)+seat(300,500,1.55,t,{eye:"smile",aR:[34+S(t*2.4)*12,c.has("go")?-50:-96]},"ch");a+=c.has("go")?ic("goban",520,320,1.6,t)+at(440+S(t*2.4)*12,250+C(t*2.4)*10,1,ci(0,0,13,"#222"))+pill(520,190,"左手で碁石",30,GN):ic("meal",480,300,1.35,t)+ic("shirt",600,190,1.1,t)+pill(400,160,"利き手交換",34,GN);}
+ if(n)a+=re(22,78,868,430,"#26324A","none",0)+ci(130,190,34,"#FFE9A8")+ci(146,180,30,"#26324A")+FLR()+asan(lerp(260,480,(since(t,c,"ns")*.07)%1),500,1.22,t,{walk:1,cane:1,afo:1,eye:"smile"})+pro("ns",150,500,1.25,t,{nolab:1,aR:[40,10]})+pill(150,528,"見守り",24,PK)+re(700,220,140,282,"#E9DCCB",BR,6)+ic("toilet",770,320,1.1,t)+txt(770,420,"トイレ",28)+(c.has("adl")?G(grow(t,c,"adl"),pill(330,150,"できるADL",30,BL)+arr("M430,142 H494",O2,10)+pill(610,150,"しているADL",30,PK)):"");
+ if(st)a+=seat(270,500,1.45,t,{eye:"smile",mouth:S(t*4)>0?"o":undefined},"ch")+pro("st",700,500,1.4,t,{nolab:1,aL:[58,10]})+pill(700,528,"ST",26,PU)+box(440,230,160,140,PU,"#fff",12)+ic("people",520,280,1.15,t)+txt(520,358,"囲碁仲間",22,PU)+bub(430,140,260,62,"たなか さん",32,{c:PU,tx:300,ty:216});
+ c.el("w").innerHTML=story(t,c,5,"回復期リハビリ病棟",[["ot","8週目　OT",["左手で食べ","片手で着替える"],GN],["ns","10週目　看護師",["夜のトイレも","見守りで、杖で歩く"],PK],st?["st","10週目　ST",["失語症の練習"],PU]:["adl","何が変わった？",["「できる」が","「している」に"],OR]],a);};
+DRAW.s9=(t,c)=>{let a=FLR();const f=c.has("fim"),cm=c.has("cm");
+ if(!f)a+=pro("msw",150,500,1.4,t,{nolab:1,aR:[56,10]})+pill(150,528,"MSW",26,TE)+(cm?G(grow(t,c,"cm"),arr("M270,260 H370",O2,12)+txt(320,230,"バトン",26,OR)+pro("cm",470,500,1.4,t,{nolab:1,aR:[56,10]})+pill(470,528,"ケアマネジャー",24,OR)+box(600,150,264,330,OR,"#fff",16)+txt(732,196,"ケアプラン",30,OR)+ic("bus",732,260,1.0,t)+txt(732,330,"デイケア 週2回",26)+ic("rail",732,400,.85,t)+txt(732,466,"手すりの工事",26)):ic("doc",290,300,1.5,t)+box(420,200,420,200,TE,"#fff",18)+txt(630,260,"介護保険を申請",36,TE)+pill(630,350,"要介護2",42,OR));
+ else{const u=clamp(since(t,c,"fim")/2.4),v=Math.round(lerp(64,108,sm(u)));a+=txt(450,150,"FIM",36,PK)+re(100,180,700,64,"#fff",BR,14)+re(104,184,692*v/126,56,PK,0,10)+txt(450,224,v+"点",38,u>.4?"#fff":INK)+txt(104+692*64/126,276,"64点",26,SUB)+txt(104+692*108/126,276,u>.95?"108点":"",30,PK)+ic("house",760,430,1.7,t)+asan(lerp(140,560,(since(t,c,"fim")*.16)%1),500,.8,t,{walk:1,cane:1,afo:1,eye:"smile"});}
+ c.el("w").innerHTML=story(t,c,6,"回復期リハビリ病棟",[["ins","MSWが",["介護保険の申請を","すすめた"],TE],["cm","ケアマネが",["ケアプランを作成"],OR],["fim","何が変わった？",["FIM 64 → 108点","要介護2で家へ"],PK]],a);};
+DRAW.s10=(t,c)=>{let a=FLR();const d=c.has("door");
+ if(!d)a+=ic("house",450,300,3.4,t)+asan(350,500,1.1,t,{cane:1,eye:"smile"})+man(560,500,.98,{girl:1,shirt:"#E8A0B4",hair:"#8b8782",eye:"smile"})+(c.has("sup")?[["bus","デイケア",130,200,O2,0],["people","訪問介護",770,200,GN,1],["med","訪問施術",130,390,"#4D7C0F",2]].map(q=>G(seq(t,c,"sup",q[5],2.3,.2),box(q[2]-90,q[3]-66,180,136,q[4],"#fff",16)+ic(q[0],q[2],q[3]-16,.95,t)+txt(q[2],q[3]+54,q[1],26,q[4]))).join("")+G(seq(t,c,"sup",2,2.3,.4),pill(180,496,"あはき師（医師の同意）",23,"#4D7C0F")):pill(450,130,"新しい生活の始まり",32,GN));
+ else{const u=sm((since(t,c,"door")-1.6)/1.4);a+=re(22,78,868,430,"#FDEBD0","none",0)+FLR()+[["#5B8DBE","#d5d0ca",420],["#F4A259","#7d7873",560]].map((q,i)=>man(q[2],470,1.15,{shirt:q[0],hair:q[1],eye:"smile",aL:[u>.6?130+S(t*6+i)*14:14,10],aR:[u>.6&&i?130+S(t*6)*14:14,10]})).join("")+re(380,440,260,20,"#A0714A",BR,6)+p_("M400,460 V520 M620,460 V520",BR,10)+ic("goban",510,398,.95,t)+re(690,150,170,354,"#FFF7D6",BR,4,8)+asan(lerp(790,180,sm((since(t,c,"door")-3)/3)),512,1.2,t,{walk:since(t,c,"door")<6.2,cane:1,afo:1,eye:"smile"})+re(690,150,170*(1-u)+8,354,"#B9845A",BR,4,8)+pill(510,130,"囲碁クラブ",32,OR)+(u>.9?bub(290,168,210,58,"おかえり！",30,{c:OR,tx:396,ty:226}):"");}
+ c.el("w").innerHTML=story(t,c,7,d?"囲碁クラブ":"自宅と地域",[["start","いつ？",["退院したあと","ずっと"],GN],["sup","だれが？",["デイケア・ヘルパー","あはき師"],BL],["door","何が変わった？",["囲碁クラブに","戻れた！"],OR]],a);};
+DRAW.s11=(t,c)=>{const hot={b:"bd",a:"ac",e:"en",p:"pa"}[c.now];let g=icfMap(t,{h:90,flow:c.has("in")?1:0,hot,op:k=>c.has("in")?({bd:c.has("b"),ac:c.has("a"),en:c.has("e"),pa:c.has("p")}[k]===false?.4:1):0,txt:{hc:["脳梗塞"],bd:c.has("b")?["右片麻痺","軽い失語症"]:[],ac:c.has("a")?["装具と杖で歩く","左手で食べる"]:[],en:c.has("e")?["手すり・短下肢装具","妻・デイケア"]:[],pa:c.has("p")?["囲碁クラブに通う"]:[],pe:["72歳・囲碁が好き"]}});
+ const tag=(k,x,y,s,co)=>G(c.has(k)?seq(t,c,k,0,1,.8):0,pill(x,y,s,24,co));
+ g+=tag("b",250,336,"残っている","#8b7f77")+tag("a",640,160,"変わった！",GN)+tag("e",150,440,"増えた！",PU)+tag("p",1130,336,"できた！",OR);
+ g+=G(grow(t,c,"p"),ic("goban",1130,110,1.1,t)+asan(1040,160,.5,t,{cane:1,eye:"smile"}));c.el("w").innerHTML=g;};
+HTML.s12=T.quiz([["国試 は34-74","義肢装具士は、装具を処方する。",["○","×"],1,"処方するのは医師"],["国試 あ30-70","脳卒中の急性期は、安静臥床を基本にする。",["○","×"],1,"血圧などを見ながら、早く座る練習を始める"],["国試 あ33-72","FIMの更衣は、セルフケアに入る。",["○","×"],0,"上半身と下半身で2項目"],["国試 は32-71","就労移行支援は、介護保険のサービスである。",["○","×"],1,"「就労」がついたら障害福祉"],["国試 は30-72","退院後の施設利用の調整は、MSWの仕事である。",["○","×"],0,"病院の中から調整する"]]);
+HTML.s13=T.sum([["ICF","体・活動<br>参加・まわり<br>で見る"],["時期","早く起こす<br>ADL訓練<br>社会参加"],["職種","決める・支える<br>取りもどす<br>作る・つなぐ"],["評価","バーセル100点<br>FIM 126点<br>水飲みテスト"],["道具","決める<br>作る<br>練習する"]],"白い紙に、この5つの箱を書いてみよう");
+DRAW.s13=(t,c)=>{c.el("w").innerHTML=seat(250,484,.78,t,{shirt:"#5B8DBE",hair:"#d5d0ca",eye:"smile"},"ch")+ic("goban",400,430,1.05,t)+asan(560,484,.72,t,{cane:1,afo:1,eye:"smile"})+["dr","ns","pt","ot","st","po","msw","cm"].map((r,i)=>pro(r,700+i*70,484-Math.max(0,S(t*2.4-i*.7))*7,.56,t,{nolab:1})).join("");};
+</script>
+<script>/* =================== スライド版エンジン（Enterで1段ずつ） ===================
+   合図(cue)の時刻を「押した瞬間」にする。絵の時計Tは止めないので、歩く・話すなどの動きは続く。 */
+(()=>{
+const SC=window.SCRIPT,TM=window.TIMING,$=i=>document.getElementById(i);
+const host=$("scenes");
+SC.forEach(s=>{const d=document.createElement("div");d.className="scene";d.id=s.id;d.innerHTML=HTML[s.id];host.appendChild(d);});
+const sceneEls=SC.map(s=>$(s.id));
+const nodes=sceneEls.map(el=>({
+  on:[...el.querySelectorAll("[data-on]")].map(e=>[e,e.dataset.on.split(" ")]),
+  off:[...el.querySelectorAll("[data-off]")].map(e=>[e,e.dataset.off.split(" ")]),
+  hl:[...el.querySelectorAll("[data-hl]")].filter(e=>e.dataset.hl).map(e=>[e,e.dataset.hl.split(" ")]),
+  cls:[...el.querySelectorAll("[data-cls]")].map(e=>{const [c,k]=e.dataset.cls.split(":");return [e,c,k];})
+}));
+const dyn=sceneEls.map(el=>{const m={};el.querySelectorAll("[data-dyn]").forEach(e=>m[e.dataset.dyn]=e);return m;});
+const LEAD=.35;                         // スライドが切り替わってから最初の動きまで
+let cur=0,step=0,T=0,st=[],started=false,ended=false,cc=true,black=false;
+const sub=$("sub"),subAv=sub.querySelector(".av"),subNm=sub.querySelector(".nm"),subTx=sub.querySelector(".tx"),think=$("think"),pips=$("pips"),dots=$("dots");
+SC.forEach(()=>dots.appendChild(document.createElement("i")));
+const gap=(a,b)=>TM[SC[cur].id].lines[b].t-TM[SC[cur].id].lines[a].t;
+
+function render(){
+  const s=SC[cur],L=s.lines;
+  let idx=-1;st.forEach((x,i)=>{if(T>=x)idx=i;});
+  const q={};L.forEach((l,i)=>{if(i<st.length&&l.cue&&!(l.cue in q))q[l.cue]=st[i];});
+  const reached=new Set();for(let i=0;i<=idx;i++)if(L[i].cue)reached.add(L[i].cue);
+  const now=idx>=0?L[idx].cue:"",N=nodes[cur];
+  N.on.forEach(([e,c])=>e.classList.toggle("show",c.some(x=>reached.has(x))));
+  N.off.forEach(([e,c])=>e.classList.toggle("gone",c.some(x=>reached.has(x))));
+  N.hl.forEach(([e,c])=>e.classList.toggle("hl",c.includes(now)));
+  N.cls.forEach(([e,c,k])=>e.classList.toggle(k,reached.has(c)));
+  if(DRAW[s.id])DRAW[s.id](T,{ct:k=>k in q?q[k]:1e9,has:k=>k in q&&T>=q[k],now,el:k=>dyn[cur][k]});
+  const l=L[Math.max(0,idx)],isM=l.sp==="森";
+  sub.classList.toggle("off",!cc||idx<0);
+  if(subTx.textContent!==l.text){sub.classList.toggle("mori",isM);subAv.style.backgroundImage=isM?"var(--avM)":"var(--avO)";subNm.textContent=l.sp;subTx.textContent=l.text;}
+  think.classList.toggle("on",idx>=0&&!!TM[s.id].lines[idx].pause);
+}
+function chrome(){                       // 切り替え時だけ変わる部分
+  const s=SC[cur];sceneEls.forEach((el,i)=>el.classList.toggle("active",i===cur));
+  document.body.className="deck "+s.id+(cc?"":" nocc")+(black?" black":"");
+  document.querySelector("#crumb .no").textContent=cur+1;$("ctitle").textContent=s.title;
+  [...dots.children].forEach((d,i)=>{d.className=i<cur?"done":i===cur?"now":"";});
+  pips.innerHTML=s.lines.map((_,i)=>`<i class="${i<=step?"on":""}"></i>`).join("");
+  $("pos").textContent=`${cur+1} / ${SC.length}`;
+  $("next").classList.toggle("on",ended);
+  [...$("list").querySelectorAll("button")].forEach((b,i)=>b.classList.toggle("now",i===cur));
+  try{history.replaceState(null,"","#"+(cur+1)+"."+(step+1));}catch(e){}
+}
+// k番目まで出た状態で開く。done=true なら動き終わった姿（戻るとき）、false なら k 番目をいま動かす
+function show(i,k,done){
+  const el=sceneEls[i],tl=TM[SC[i].id].lines;cur=i;step=k;ended=false;
+  const base=done?tl[k].end:tl[k].t-LEAD;st=tl.slice(0,k+1).map(x=>x.t);T=base;
+  el.classList.add("no-tr");chrome();render();void el.offsetWidth;el.classList.remove("no-tr");
+}
+function next(){
+  if(black)return blk(false);if(!started)return start();if(ended)return;
+  if(step<SC[cur].lines.length-1){step++;st.push(T);chrome();render();}
+  else if(cur<SC.length-1)show(cur+1,0,false);
+  else{ended=true;chrome();}
+}
+function back(){
+  if(black)return blk(false);if(!started)return;
+  if(ended){ended=false;return chrome();}
+  if(step>0){st.pop();step--;st=st.map((x,i)=>Math.min(x,T-(TM[SC[cur].id].lines[step].end-TM[SC[cur].id].lines[i].t)));chrome();render();}
+  else if(cur>0)show(cur-1,SC[cur-1].lines.length-1,true);
+}
+function jump(i){if(!started)start(true);if(i>=0&&i<SC.length){menu(false);show(i,0,false);}}
+function start(stay){started=true;$("start").classList.add("hide");if(!stay)full(true);show(cur,step,false);}
+function full(on){try{const d=document;if(on===!!d.fullscreenElement)return;const p=on?d.documentElement.requestFullscreen():d.exitFullscreen();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+function caption(){cc=!cc;try{localStorage.setItem("soron-cc",cc?"1":"0");}catch(e){}chrome();render();}
+function blk(v){black=v;chrome();}
+function menu(v){$("list").classList.toggle("on",v);}
+const menuOn=()=>$("list").classList.contains("on");
+
+let last=null;
+function loop(ts){
+  const dt=last==null?0:Math.min(.1,(ts-last)/1000);last=ts;
+  if(started){T+=dt;
+    // 早く押したときは、前の段の動きをなめらかに追いつかせる
+    for(let j=0;j<st.length-1;j++){const g=st[step]-gap(j,step);if(st[j]>g)st[j]+=(g-st[j])*(1-Math.exp(-dt*5));}
+    render();}
+  requestAnimationFrame(loop);
+}
+
+/* 操作 */
+$("list").querySelector("div").innerHTML=SC.map((s,i)=>`<button><b>${i+1}</b>${s.title}</button>`).join("");
+[...$("list").querySelectorAll("button")].forEach((b,i)=>b.onclick=e=>{e.stopPropagation();jump(i);b.blur();});
+$("list").onclick=e=>{e.stopPropagation();menu(false);};
+// 絵は毎コマ描き直すので click は消えることがある → 離した瞬間(pointerup)で受ける
+$("viewport").addEventListener("pointerup",e=>{if(e.button===0&&!e.target.closest("#next"))next();});
+$("again").onclick=()=>show(0,0,false);
+const B={bPrev:back,bNext:next,bCC:caption,bList:()=>menu(!menuOn()),bFS:()=>full(!document.fullscreenElement)};
+Object.entries(B).forEach(([k,f])=>$(k).onclick=e=>{e.stopPropagation();f();$(k).blur();});
+addEventListener("keydown",e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;
+  const c=e.code,k=e.key;let f=null;
+  if(c==="Escape"){menu(false);return;}
+  if(menuOn()&&(c==="Enter"||c==="NumpadEnter"||c==="Space")&&document.activeElement.closest&&document.activeElement.closest("#list"))return;
+  if(c==="Enter"||c==="NumpadEnter"||k==="Enter")f=menuOn()?()=>menu(false):e.shiftKey?back:next;
+  else if(["ArrowRight","ArrowDown","PageDown","Space"].includes(c)||k==="PageDown")f=next;
+  else if(["ArrowLeft","ArrowUp","PageUp","Backspace"].includes(c)||k==="PageUp")f=back;
+  else if(c==="KeyC")f=caption;else if(c==="KeyF")f=B.bFS;else if(c==="KeyL")f=B.bList;
+  else if(c==="KeyB")f=()=>blk(!black);else if(c==="Home")f=()=>jump(0);
+  if(f){e.preventDefault();if(!e.repeat)f();}   // 押しっぱなしでは進まない
+});
+let hide;addEventListener("mousemove",()=>{document.documentElement.classList.add("mv");clearTimeout(hide);hide=setTimeout(()=>document.documentElement.classList.remove("mv"),1800);});
+function fit(){const w=document.documentElement.clientWidth,h=document.documentElement.clientHeight,s=Math.min(w/1280,h/720),v=$("viewport").style,g=$("stage").style;
+  v.width=1280*s+"px";v.height=720*s+"px";g.width="1280px";g.height="720px";g.transformOrigin="top left";g.transform=`scale(${s})`;}
+addEventListener("resize",fit);fit();
+try{if(localStorage.getItem("soron-cc")==="0")cc=false;}catch(e){}
+const m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash);
+if(m&&SC[m[1]-1]){cur=m[1]-1;step=Math.min(SC[cur].lines.length,Math.max(1,+(m[2]||1)))-1;if(cur||step){show(cur,step,true);started=true;$("start").classList.add("hide");}}
+if(!started)show(0,0,true);
+requestAnimationFrame(loop);
+/* 点検用 */
+window.SLIDE={next,back,show,render,menu,SC,sceneEls,state:()=>({cur,step,started,ended,black,cc,T}),tick:d=>{for(let a=0;a<d;a+=.1){T+=.1;for(let j=0;j<st.length-1;j++){const g=st[step]-gap(j,step);if(st[j]>g)st[j]+=(g-st[j])*(1-Math.exp(-.5));}}render();}};
+})();
+</script>
+</body></html>
